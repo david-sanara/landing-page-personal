@@ -9,6 +9,8 @@ const assert = require('node:assert/strict');
   const engine = process.env.BROWSER || 'chromium';
   const browser = await ({chromium,webkit,firefox}[engine]).launch({ headless: true });
   const errors = [];
+  const descriptions = new Set();
+  const titles = new Set();
   let checked = 0;
   try {
     for (const [width,height,touch] of [[320,720,true],[390,844,true],[844,390,true],[768,1024,true],[1194,834,true],[1024,768,false],[1440,900,false]]) {
@@ -44,6 +46,23 @@ const assert = require('node:assert/strict');
           assert.ok(result.nav.includes(file.endsWith('-en.html') ? 'technologies-en.html' : 'technologies.html'), 'AI navigation');
           assert.deepEqual(result.broken, [], 'broken images');
           assert.deepEqual([...thirdParty], [], 'unexpected external requests');
+          if (width === 320) {
+            const metadata = await page.evaluate(() => {
+              const content = (name, attr='name') => document.querySelector('meta['+attr+'="'+name+'"]')?.content;
+              return {title:document.title,description:content('description'),ogTitle:content('og:title','property'),ogDescription:content('og:description','property'),ogUrl:content('og:url','property'),ogImage:content('og:image','property'),canonical:document.querySelector('link[rel="canonical"]')?.href,alternates:[...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(e=>e.hreflang)};
+            });
+            assert.ok(metadata.description && metadata.description.length >= 40, 'meaningful description');
+            assert.ok(!descriptions.has(metadata.description), 'unique page description');
+            assert.ok(!titles.has(metadata.title), 'unique page title');
+            descriptions.add(metadata.description); titles.add(metadata.title);
+            assert.equal(metadata.ogTitle,metadata.title,'social title matches title');
+            assert.equal(metadata.ogDescription,metadata.description,'social description matches description');
+            assert.equal(metadata.ogUrl,metadata.canonical,'social URL matches canonical');
+            assert.equal(metadata.canonical,'https://david-sanara.github.io/landing-page-personal/'+(file==='index.html'?'':file));
+            assert.ok(metadata.ogImage?.startsWith('https://david-sanara.github.io/landing-page-personal/img/'),'local social image');
+            assert.ok(fs.existsSync(path.resolve('img',metadata.ogImage.split('/').pop())),'social image exists');
+            assert.deepEqual(metadata.alternates.sort(),['en','es','x-default'],'bilingual alternate links');
+          }
           assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('main')).animationName),'none','reduced motion is respected');
           if (/^(music|games|comics|cinema|books|travel)(-en)?\.html$/.test(file)) {
             assert.equal(await page.locator('.chapter-nav a').count(),6,'all six chapters reachable');
