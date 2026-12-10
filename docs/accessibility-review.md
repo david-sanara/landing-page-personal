@@ -27,6 +27,8 @@ Automated evidence (commit 6e9df166b28eb83324c93907365530ddef52c9a7, run 4864703
 
 The owner reported a successful VoiceOver check on Mac following the Safari test instructions. All six checklist items were reported as satisfactory: name and introduction, navigation menu, distinct personal and professional portrait links, language selector, logical reading order, and link access. No issues were reported in this specific check. Exact macOS/browser versions were not supplied. This is owner-reported evidence for the tested journey, not a full-site or bilingual screen reader audit.
 
+The owner also reported successful actual browser zoom checks at both 200% and 400% on 10 December 2026, following the Mac Chrome test instructions. At each zoom level, all six checklist items were satisfactory: no clipped text, accessible menu, working career disclosures, working technology modules, no horizontal scrolling needed to read, and images not obscuring content. No issues were reported. Exact browser version and initial viewport dimensions were not supplied; this is evidence for the tested pages and conditions, not full-site WCAG conformance.
+
 ## Remaining manual acceptance checks
 
 Record date, browser/device, language, exact page, steps, expected/observed result, and pass/fail for each check.
@@ -36,8 +38,8 @@ Record date, browser/device, language, exact page, steps, expected/observed resu
 | Further macOS VoiceOver coverage; iPad Safari + VoiceOver; iPhone Safari + VoiceOver | Landmarks and headings can be navigated, the two portrait links are distinct, language switch is announced, all content and controls are reachable. |
 | Android Chrome + TalkBack (if available) | Same core tasks are possible with touch exploration and screen reader activation. |
 | Keyboard on desktop | Skip link is first; Enter reaches main; Tab and Shift+Tab reach every link; Enter/Space operate native disclosures; focus remains visible. |
-| Browser zoom 200% | Text and controls remain readable, complete and usable. Check navigation, project descriptions, contact links and open disclosures. |
-| Browser zoom 400% at 1280 CSS px initial viewport (approx. 320 CSS px reflow) | Content remains usable without scrolling in two directions, except content genuinely requiring two-dimensional layout. |
+| Further browser zoom 200% coverage across remaining pages/languages | Text and controls remain readable, complete and usable. Check navigation, project descriptions, contact links and open disclosures. |
+| Confirm browser zoom 400% with recorded 1280 CSS px initial viewport (approx. 320 CSS px reflow), remaining pages/languages | Content remains usable without scrolling in two directions, except content genuinely requiring two-dimensional layout. |
 | Text spacing | Line height 1.5, paragraph spacing 2em, letter spacing .12em and word spacing .16em do not remove or conceal content. |
 | High contrast / increased contrast and reduced motion | Controls and current navigation remain distinguishable without color alone; no necessary action relies on animation. |
 | Touch portrait, iPad both orientations | Tap each half once; correct page opens, no distracting flash or position jump. Rotate with menu closed and open. |
