@@ -55,8 +55,10 @@ jobs:
         run: python3 -m pip install playwright==1.56.0
       - name: Install browsers
         run: python3 -m playwright install --with-deps chromium firefox webkit
+      - name: Install pinned accessibility test dependency
+        run: npm install --prefix "$RUNNER_TEMP/portfolio-a11y" --ignore-scripts --no-audit --no-fund axe-core@4.14.1
       - name: Run browser checks
-        run: python3 tests/browser_checks.py
+        run: AXE_PATH="$RUNNER_TEMP/portfolio-a11y/node_modules/axe-core/axe.min.js" python3 tests/browser_checks.py
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

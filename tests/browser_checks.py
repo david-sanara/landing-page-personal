@@ -9,6 +9,8 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "browser-results"
 OUT.mkdir(exist_ok=True)
+AXE = Path(os.environ["AXE_PATH"]) if "AXE_PATH" in os.environ else None
+violations = []
 PAGES = ("index", "human", "code", "projects", "contact", "music", "games",
          "comics", "cinema", "books", "zarot", "appxmen", "human-code")
 
@@ -46,6 +48,11 @@ try:
                         assert page.locator("img").evaluate_all("(imgs) => imgs.every(i => !i.complete || i.naturalWidth > 0)"), (name,"broken image")
                         assert not errors, errors
                         assert not external, external
+                        if AXE and engine == "chromium" and width in (1440,390):
+                            page.add_script_tag(path=str(AXE))
+                            report = page.evaluate("""async () => await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})""")
+                            for issue in report["violations"]:
+                                violations.append((width, name+suffix, issue["id"], [n["target"] for n in issue["nodes"]]))
                         if suffix == "" and name in ("index","human","code","projects","games") and width in (1440,390):
                             page.screenshot(path=str(OUT/f"{engine}-{width}-{name}.png"), full_page=True, animations="disabled")
                 page.goto(base+"index.html")
@@ -62,6 +69,18 @@ try:
                 assert page.locator(".skill-module").first.get_attribute("open") is not None
                 context.close()
                 print(f"PASS {engine} {width}x{height}: 26 pages + navigation", flush=True)
+            # Exercise the actual motion-enabled path separately from reduced-motion checks.
+            motion = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
+            page = motion.new_page()
+            page.goto(base+"index.html")
+            page.locator(".half.code").hover()
+            assert page.locator(".half.code").evaluate("(e) => getComputedStyle(e, '::after').animationName") == "portrait-scan"
+            page.locator(".half.code").click()
+            assert page.url.endswith("/code.html")
+            motion.close()
             browser.close()
+        for violation in violations:
+            print("A11Y", violation, flush=True)
+        assert not violations, f"{len(violations)} automated accessibility findings"
 finally:
     server.shutdown()
