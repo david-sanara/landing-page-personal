@@ -630,3 +630,9 @@ img{max-inline-size:100%;block-size:auto}
 
 /* Credentials: local, lightweight badge; training names remain readable without images. */
 .career-learning .credential-badge{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px}.credential-badge img{width:64px;height:64px;object-fit:contain}.career-stage .career-detail p+ p{margin-top:10px}
+
+/* v2.7: crop out the baked-in neon ring while preserving the original face
+   and the exact boundary between the two independent interactive links. */
+.page-index .human{background-size:234.833659% 120%;background-position:14.833091% center}
+.page-index .code{background-size:245.398773% 120%;background-position:86.244726% center}
+.page-index .split{border:1px solid #17233a24}

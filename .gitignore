@@ -1,0 +1,4 @@
+/dist-hosting/
+/.firebase/
+firebase-debug.log*
+/human-code-hosting-*/

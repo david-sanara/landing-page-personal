@@ -14,3 +14,9 @@ A bilingual personal and professional portfolio built with static HTML and CSS a
 - GitHub Pages supplies HTTPS and HSTS; the site uses document-level CSP and referrer policy. Custom HTTP-only security headers are not under this static site's control.
 
 The original classroom version is preserved in `archive/portfolio-original`. No source code from private projects is included.
+
+## Firebase Hosting migration (preview only)
+
+Independent Spark project and site: `david-sanara`. GitHub Pages remains the canonical public origin until verification and migration approval. This preview configuration adds HTTP security headers and a temporary `X-Robots-Tag: noindex`; remove that header and migrate canonical, alternate, social and sitemap URLs before the production launch.
+
+From the repository root, run `python3 scripts/prepare-hosting.py` and inspect the output directory. Then run `firebase hosting:channel:deploy review --project david-sanara --expires 1d`. Only explicitly allowlisted tracked static files are staged. Do not run `firebase init`, change billing, or deploy other resources. No Firebase SDK is required. No credentials belong in the repository.
