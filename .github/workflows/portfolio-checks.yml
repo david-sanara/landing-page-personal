@@ -20,19 +20,6 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Check JavaScript syntax
         run: node --check prototype/interaction.js
-      - name: Prepare isolated preview
-        run: |
-          mkdir -p preview/prototype preview/img
-          cp prototype/index.html prototype/en.html prototype/style.css prototype/interaction.js preview/prototype/
-          cp img/boton1humano.png img/boton2tech.png preview/img/
-          printf '%s\n' 'Open prototype/index.html in your browser. This is a development preview, not the published website.' > preview/README.txt
-      - name: Upload preview
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: human-code-preview
-          path: preview/
-          retention-days: 7
-          if-no-files-found: error
       - name: Package multipage preview
         run: |
           mkdir -p preview2/preview-v2 preview2/img
@@ -42,9 +29,9 @@ jobs:
       - name: Upload multipage preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: human-code-preview-v03
+          name: human-code-preview-v04
           path: preview2/
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: error
       - name: Build isolated release candidate
         run: python3 scripts/build_candidate.py
@@ -54,7 +41,7 @@ jobs:
           name: human-code-release-candidate-review
           path: candidate-site/
           include-hidden-files: true
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: error
   browser:
     runs-on: ubuntu-24.04
@@ -77,7 +64,7 @@ jobs:
         with:
           name: portfolio-browser-screenshots
           path: browser-results/
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: warn
   privacy-history:
     runs-on: ubuntu-24.04

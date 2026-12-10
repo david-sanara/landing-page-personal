@@ -116,12 +116,18 @@ try:
                 touch = browser.new_context(viewport={"width":390,"height":844}, has_touch=True, is_mobile=True, reduced_motion="reduce")
                 page = touch.new_page()
                 page.goto(base+"index.html")
-                page.locator(".half.human").tap()
-                assert page.url.endswith("/human.html")
-                page.locator('a[href="games.html"]').tap()
-                assert page.url.endswith("/games.html")
-                page.locator('a[href="accessibility.html"]').tap()
-                assert page.url.endswith("/accessibility.html")
+                try:
+                    page.locator(".half.human").tap()
+                    page.wait_for_url("**/human.html", timeout=8000)
+                    page.locator('a[href="games.html"]').tap()
+                    page.wait_for_url("**/games.html", timeout=8000)
+                    page.locator('a[href="accessibility.html"]').tap()
+                    page.wait_for_url("**/accessibility.html", timeout=8000)
+                    print(f"PASS {engine} touch navigation", flush=True)
+                except Exception:
+                    page.screenshot(path=str(OUT/f"{engine}-touch-failure.png"), full_page=True)
+                    print(f"TOUCH navigation stopped at {page.url}", flush=True)
+                    raise
                 touch.close()
             # Core navigation must also work when JavaScript is unavailable.
             plain = browser.new_context(java_script_enabled=False, viewport={"width":390,"height":844}, reduced_motion="reduce")

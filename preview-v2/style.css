@@ -145,3 +145,20 @@ nav a[aria-current="location"]{text-decoration:underline;text-decoration-thickne
 @media(max-width:780px){.exhibit-heading{padding:clamp(16px,4vw,28px)}.feature-art{max-width:480px;margin-inline:auto}}
 @media(hover:none){.half:hover,.split:has(.human:hover) .code,.split:has(.code:hover) .human{filter:none}.page-index .half:hover:after{opacity:0;animation:none}.gallery-entry:hover .gallery-art svg{transform:none}}
 @media(forced-colors:active){.exhibit-heading{border-color:CanvasText}.feature-art svg{filter:none}}
+
+/* Refine the project gallery after reviewing actual browser screenshots. */
+.page-projects:not(.page-case) #projects{grid-template-columns:1fr;gap:clamp(20px,3vw,40px)}
+.page-projects:not(.page-case) #projects h1{max-width:23ch}
+.page-projects:not(.page-case) .work{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.page-projects:not(.page-case) .project-zarot{grid-row:span 2}
+.page-projects:not(.page-case) .project-zarot .project-art{aspect-ratio:16/10}
+.page-projects:not(.page-case) .project-app .project-art{aspect-ratio:16/6}
+@media(max-width:850px){.page-projects:not(.page-case) .work{grid-template-columns:1fr}.page-projects:not(.page-case) .project-zarot{grid-row:auto}}
+@media(max-width:480px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px}nav a{font-size:.875rem;overflow-wrap:anywhere;min-width:0}nav a[hreflang]{font-weight:700}}
+/* Touch links must never depend on hover or decorative overlays. */
+@media(hover:none){
+ .page-index .half{filter:none!important;transform:none!important;touch-action:manipulation}
+ .page-index .half::after{display:none}
+ .page-index .portrait-orbit{transform:none!important}
+ .page-index .split{box-shadow:0 20px 70px #17233a24}
+}
