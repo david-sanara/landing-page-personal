@@ -57,7 +57,7 @@ class MultipageTests(unittest.TestCase):
             self.assertNotIn(kind, (b"EXIF", b"XMP "))
             offset += 8 + size + size % 2
     def test_project_screenshots(self):
-        for name in ("zarot-preview.webp", "appxmen-preview.webp"):
+        for name in ("zarot-preview.webp", "appxmen-preview.webp", "travel-postcards.webp"):
             with self.subTest(asset=name):
                 data = (ROOT / "../img" / name).read_bytes()
                 self.assertEqual(data[:4], b"RIFF")
@@ -69,3 +69,17 @@ class MultipageTests(unittest.TestCase):
                     size = int.from_bytes(data[offset+4:offset+8], "little")
                     self.assertNotIn(kind, (b"EXIF", b"XMP "))
                     offset += 8 + size + size % 2
+
+    def test_public_privacy_and_structure(self):
+        for path in ROOT.glob("*.html"):
+            with self.subTest(page=path.name):
+                data = path.read_text(encoding="utf-8")
+                self.assertNotRegex(data, r"(?i)<(?:script|form|iframe|object|embed)\b|\son\w+\s*=|javascript:|comic-universe|comic-card")
+                self.assertIn('href="#main"', data)
+                self.assertEqual(len(re.findall(r"<main\b", data)), 1)
+                for tag in re.findall(r"<img\b[^>]*>", data):
+                    self.assertRegex(tag, r'\balt="[^"]*"')
+                    self.assertNotRegex(tag, r'\bsrc="https?://')
+        for suffix in ("", "-en"):
+            travel = (ROOT / ("travel"+suffix+".html")).read_text(encoding="utf-8")
+            self.assertIn("travel-postcards.webp", travel)

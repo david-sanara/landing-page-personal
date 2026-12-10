@@ -73,6 +73,12 @@ try:
                         if name == "travel":
                             assert page.locator(".travel-grid li").count() == 10
                             assert page.locator(".travel-archive").is_visible()
+                            img = page.locator(".travel-postcards img")
+                            img.evaluate("(i) => i.loading='eager'")
+                            page.wait_for_function("document.querySelector('.travel-postcards img').complete && document.querySelector('.travel-postcards img').naturalWidth > 0")
+                            assert img.evaluate("""i => { const r=i.getBoundingClientRect();return i.naturalWidth===1440 && i.naturalHeight===810 && Math.abs(r.width/r.height-16/9)<.02 && getComputedStyle(i).objectFit==='contain'; }"""), (engine,width,suffix,"travel image ratio")
+                            assert img.get_attribute("alt")
+                            assert page.locator(".travel-postcards figcaption").is_visible()
                         if name == "human":
                             assert page.locator('a[href="travel'+suffix+'.html"]').count() == 1
                         if name == "projects":
@@ -86,6 +92,8 @@ try:
                                     i.naturalWidth === Number(i.getAttribute('width')) && i.naturalHeight === Number(i.getAttribute('height'));
                             })"""), (engine,width,suffix,"project screenshot framing")
                         if name == "index":
+                            assert page.locator('.doorways a[href="human'+suffix+'.html"]').count() == 1
+                            assert page.locator('.doorways a[href="code'+suffix+'.html"]').count() == 1
                             assert page.locator(".split").evaluate("""e => {
                                 const r=e.getBoundingClientRect(), a=e.querySelector('.human').getBoundingClientRect(), b=e.querySelector('.code').getBoundingClientRect();
                                 return Math.abs(a.width/r.width-.511)<.002 && Math.abs(a.right-b.left)<1 &&
