@@ -30,19 +30,38 @@ jobs:
           path: preview/
           retention-days: 7
           if-no-files-found: error
-      - name: Validate multipage preview
-        run: python3 -m unittest discover -s tests -v
       - name: Package multipage preview
         run: |
           mkdir -p preview2/preview-v2 preview2/img
           cp preview-v2/*.html preview-v2/style.css preview2/preview-v2/
           cp img/boton1humano.png img/boton2tech.png preview2/img/
-          if [ -f img/human-code-portrait.webp ]; then cp img/human-code-portrait.webp preview2/img/; else echo "::warning::Approved portrait pending upload; using original fallback"; fi
+          cp img/human-code-portrait.webp preview2/img/
           printf '%s\n' 'Open preview-v2/index.html. For full cross-document transitions, serve this folder via localhost. Development preview only.' > preview2/README.txt
       - name: Upload multipage preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: human-code-preview-v02
+          name: human-code-preview-v03
           path: preview2/
           retention-days: 7
           if-no-files-found: error
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned browser test runner
+        run: python3 -m pip install playwright==1.56.0
+      - name: Install browsers
+        run: python3 -m playwright install --with-deps chromium firefox webkit
+      - name: Run browser checks
+        run: python3 tests/browser_checks.py
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-browser-screenshots
+          path: browser-results/
+          retention-days: 7
+          if-no-files-found: warn

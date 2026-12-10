@@ -17,11 +17,12 @@ class Document(HTMLParser):
         if tag == "a": self.links.append(a.get("href", ""))
         if tag == "h1": self.headings.append(tag)
         if tag == "link" and a.get("rel") == "stylesheet": self.assets.append(a.get("href", ""))
+        if tag in ("img", "script"): self.assets.append(a.get("src", ""))
 
 class MultipageTests(unittest.TestCase):
     def test_documents(self):
         for suffix, lang in (("", "es"), ("-en", "en")):
-            for name in ("index", "human", "code", "projects", "contact"):
+            for name in ("index", "human", "code", "projects", "contact", "music", "games", "comics", "cinema", "books", "zarot", "appxmen", "human-code"):
                 with self.subTest(page=name+suffix):
                     path = ROOT / (name+suffix+".html")
                     p = Document(path)
@@ -29,6 +30,8 @@ class MultipageTests(unittest.TestCase):
                     self.assertEqual(len(p.headings), 1)
                     self.assertEqual(len(set(p.ids)), len(p.ids))
                     self.assertIn("main", p.ids)
+                    self.assertIn(name + ("-en" if lang == "es" else "") + ".html", p.links)
+                    self.assertNotIn("<form", path.read_text(encoding="utf-8").lower())
                     for link in p.links:
                         if link.startswith("#"): self.assertIn(link[1:], p.ids)
                         elif not link.startswith("https://"): self.assertTrue((ROOT/link).is_file(), link)
