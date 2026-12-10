@@ -30,3 +30,36 @@ jobs:
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/portfolio-http.log 2>&1 &
           NODE_PATH="$RUNNER_TEMP/portfolio-tests/node_modules" node tests/portfolio-browser.cjs
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect production HTTPS and security headers
+        run: |
+          set -eu
+          curl --proto '=https' --tlsv1.2 -fsSIL --max-time 30 'https://david-sanara.github.io/landing-page-personal/' > "$RUNNER_TEMP/portfolio-headers.txt"
+          grep -Ei '^(HTTP/|strict-transport-security:|content-security-policy:|x-content-type-options:|x-frame-options:|referrer-policy:|permissions-policy:|cache-control:|content-type:)' "$RUNNER_TEMP/portfolio-headers.txt" || true
+          for name in strict-transport-security content-security-policy x-content-type-options x-frame-options referrer-policy permissions-policy; do
+            if ! grep -qi "^${name}:" "$RUNNER_TEMP/portfolio-headers.txt"; then
+              echo "HTTP header absent: ${name}"
+            fi
+          done
+          echo "Note: GitHub Pages response headers and document meta policies are separate."
+      - name: Install Lighthouse for test environment only
+        run: npm install --prefix "$RUNNER_TEMP/portfolio-lighthouse" --ignore-scripts --no-audit --no-fund lighthouse@13.7.0
+      - name: Measure local preview on mobile and desktop
+        run: |
+          set -eu
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/portfolio-http-quality.log 2>&1 &
+          for mode in mobile desktop; do
+            for page in index technologies projects; do
+              report="$RUNNER_TEMP/lh-${mode}-${page}.json"
+              args=()
+              if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
+              "$RUNNER_TEMP/portfolio-lighthouse/node_modules/.bin/lighthouse" "http://127.0.0.1:8000/${page}.html" --quiet --chrome-flags="--headless --no-sandbox" "${args[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="$report"
+              node -e 'const r=require(process.argv[1]); const s=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score===null?null:Math.round(v.score*100)])); const a=r.audits; console.log("LIGHTHOUSE",process.argv[2],process.argv[3],JSON.stringify({scores:s,lcp:a["largest-contentful-paint"]?.displayValue,cls:a["cumulative-layout-shift"]?.displayValue,tbt:a["total-blocking-time"]?.displayValue,bytes:a["total-byte-weight"]?.numericValue,failedAccessibility:Object.entries(a).filter(([k,v])=>v.score!==null&&v.score<1&&r.categories.accessibility.auditRefs.some(x=>x.id===k)).map(([k])=>k)})); if(r.runtimeError) process.exit(1);' "$report" "$mode" "$page"
+            done
+          done

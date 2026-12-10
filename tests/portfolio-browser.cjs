@@ -11,8 +11,8 @@ const assert = require('node:assert/strict');
   const errors = [];
   let checked = 0;
   try {
-    for (const width of [320, 390, 768, 1024, 1440]) {
-      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce', hasTouch: width < 900 });
+    for (const [width,height,touch] of [[320,720,true],[390,844,true],[844,390,true],[768,1024,true],[1194,834,true],[1024,768,false],[1440,900,false]]) {
+      const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: touch });
       const page = await context.newPage();
       const thirdParty = new Set();
       page.on('request', req => { if (!req.url().startsWith('http://127.0.0.1:8000/') && !req.url().startsWith('data:')) thirdParty.add(req.url()); });
@@ -44,6 +44,11 @@ const assert = require('node:assert/strict');
           assert.ok(result.nav.includes(file.endsWith('-en.html') ? 'technologies-en.html' : 'technologies.html'), 'AI navigation');
           assert.deepEqual(result.broken, [], 'broken images');
           assert.deepEqual([...thirdParty], [], 'unexpected external requests');
+          assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('main')).animationName),'none','reduced motion is respected');
+          if (/^(music|games|comics|cinema|books|travel)(-en)?\.html$/.test(file)) {
+            assert.equal(await page.locator('.chapter-nav a').count(),6,'all six chapters reachable');
+            assert.equal(await page.locator('.chapter-nav [aria-current="page"]').getAttribute('href'),file,'chapter identifies current page');
+          }
           if (width === 320 || width === 1440) {
             // Exercise the CSP with a harmless inline script; it must not execute.
             const blocked = await page.evaluate(() => {
@@ -65,17 +70,38 @@ const assert = require('node:assert/strict');
             const target = href.split(/[?#]/)[0];
             if (target) assert.ok(fs.existsSync(path.resolve(target)), 'missing local link: ' + target);
           }
+          if (width === 390 || width === 1440) {
+            await page.locator('.skip').focus();
+            await page.keyboard.press('Enter');
+            assert.equal(await page.evaluate(()=>document.activeElement.id),'main','skip link moves focus to content');
+          }
           if (file.startsWith('technologies')) {
             const module = page.locator('.skill-module').first();
             await module.locator('summary').focus();
             await page.keyboard.press('Enter');
             assert.ok(await module.evaluate(el => el.open), 'keyboard expands technology module');
           }
+          if (file.startsWith('index') && touch && (width===390 || width===844)) {
+            await page.locator('.half.human').tap();
+            await page.waitForURL('**/human'+(file.includes('-en')?'-en':'')+'.html');
+          }
           checked++;
-        } catch (e) { errors.push(width + 'px / ' + file + ': ' + e.message); }
+        } catch (e) { errors.push(width + 'x' + height + ' / ' + file + ': ' + e.message); }
       }
       await context.close();
     }
+    const context = await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+    const page = await context.newPage();
+    try {
+      await page.goto('http://127.0.0.1:8000/index.html');
+      await page.locator('.half.code').hover();
+      await page.waitForTimeout(800);
+      assert.ok(await page.locator('.half.code').isVisible(),'animated portrait link visible');
+      await page.locator('.half.code').click();
+      await page.waitForURL('**/code.html');
+      console.log('Motion-enabled portrait interaction passed.');
+    } catch(e) {errors.push('motion-enabled portrait: '+e.message);}
+    await context.close();
   } finally { await browser.close(); }
   console.log(checked + ' responsive page checks passed; ' + errors.length + ' failed.');
   if (errors.length) {console.error(errors.join('\n')); process.exitCode = 1;}

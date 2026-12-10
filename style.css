@@ -422,3 +422,54 @@ img{max-inline-size:100%;block-size:auto}
  .chapter-media .travel-postcards:hover img{transform:rotate(-.6deg)}
 }
 @media(forced-colors:active){.chapter-media figure::before{display:none}}
+
+/* v2.2 — the personal archive as a continuous exhibition, not isolated pages. */
+.chapter-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 12px;border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+.chapter-nav a{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;min-height:54px;padding:8px 6px;text-decoration:none;border-bottom:2px solid transparent;line-height:1.35;overflow-wrap:anywhere;min-width:0}
+.chapter-nav a span{font:700 .7rem/1.2 monospace;letter-spacing:.06em;color:#68472a}
+.chapter-nav a[aria-current=page]{border-bottom-color:#68472a;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.chapter-nav a:is(:hover,:focus-visible){background:#e8e2d7;border-bottom-color:#68472a}
+.chapter-next a{min-height:44px}
+.page-index .stage-grid{background:radial-gradient(ellipse at 82% 48%,#c2d5e566,transparent 53%),radial-gradient(ellipse at 20% 65%,#e7d8c566,transparent 55%);transition:background .3s ease}
+.page-index .portrait{--orbit-accent:#24518a}
+.page-index .portrait-orbit{border-color:#24518a70}
+.page-index .portrait-orbit::before{content:"";position:absolute;inset:7%;border:1px dashed #24518a45;border-radius:50%;pointer-events:none}
+.page-index .portrait:has(.human:is(:hover,:focus-visible)) .portrait-orbit{border-color:#80592f}
+.page-index .portrait:has(.code:is(:hover,:focus-visible)) .portrait-orbit{border-color:#24518a}
+.page-index .split{border:1px solid #17233a24}
+.page-index .doorways a{position:relative;overflow:hidden}
+.page-index .doorways a:first-child{border-color:#68472a;color:#68472a}
+.page-index .doorways a:first-child:is(:hover,:focus-visible){background:#68472a;color:white}
+.page-index .doorways a:last-child:is(:hover,:focus-visible){background:#24518a;color:white}
+.page-index .intro .eyebrow{display:flex;align-items:center;gap:12px}
+.page-index .intro .eyebrow::before{content:"";width:32px;height:2px;background:#24518a;flex:none}
+.page-index .role{font-size:.92rem;line-height:1.5}
+.page-projects:not(.page-case) .project{border-top:3px solid #24518a;box-shadow:0 12px 30px #17233a08}
+.page-projects:not(.page-case) .project-zarot{border-top-color:#68472a}
+.page-projects:not(.page-case) .project-art{margin-block:0 16px}
+.page-projects:not(.page-case) .project a{min-height:44px}
+.page-technologies .skill-module[open]{border-color:#24518a}
+.page-technologies .skill-module summary{position:relative}
+.page-technologies .skill-module[open] summary{box-shadow:inset 0 -1px #bbc6d1}
+.page-technologies .module-plus{display:grid;place-items:center;min-width:22px}
+@media(min-width:1001px){.page-index .hero-stage{min-height:min(65vh,680px)}.page-index .portrait{max-width:530px}}
+@media(min-width:761px) and (max-width:1000px) and (orientation:landscape) and (min-height:500px){
+ .page-index .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,3vw,36px);align-items:center}
+ .page-index .portrait{max-width:340px}
+ .page-index .intro h1{font-size:clamp(2.4rem,5.5vw,4.2rem)}
+}
+@media(max-width:760px){.chapter-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}.chapter-nav a{font-size:.85rem}}
+@media(max-width:360px){.chapter-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .page-index .split{transition:box-shadow .45s,border-color .45s}
+ .page-index .portrait:has(.human:is(:hover,:focus-visible)) .split{box-shadow:0 18px 56px #80592f45;border-color:#80592f}
+ .page-index .portrait:has(.code:is(:hover,:focus-visible)) .split{box-shadow:0 18px 56px #24518a45;border-color:#24518a}
+ .page-projects:not(.page-case) .project{transition:box-shadow .35s ease,border-color .35s ease}
+ .page-projects:not(.page-case) .project:focus-within,.page-projects:not(.page-case) .project:hover{box-shadow:0 18px 42px #17233a1d}
+ .chapter-nav a{transition:background .2s,border-color .2s}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}
+ @supports(view-transition-name:none){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}}
+}
+@media(forced-colors:active){.chapter-nav a[aria-current=page]{border-bottom:2px solid CanvasText}.chapter-nav a span{color:CanvasText}.page-index .portrait-orbit::before{display:none}.page-projects .project{box-shadow:none}}
