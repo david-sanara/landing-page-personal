@@ -8,12 +8,22 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit, firefox]
     steps:
       - uses: actions/checkout@v4
-      - name: Install test-only browser library
-        run: npm install --prefix "$RUNNER_TEMP/portfolio-tests" --no-audit --no-fund playwright@1.51.1
-      - name: Test local site in Chrome
+        with:
+          persist-credentials: false
+      - name: Install test-only browser libraries
+        run: npm install --prefix "$RUNNER_TEMP/portfolio-tests" --no-audit --no-fund playwright@1.51.1 @axe-core/playwright@4.10.2
+      - name: Install browser
+        run: '"$RUNNER_TEMP/portfolio-tests/node_modules/.bin/playwright" install --with-deps ${{ matrix.browser }}'
+      - name: Test local site
+        env:
+          BROWSER: ${{ matrix.browser }}
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/portfolio-http.log 2>&1 &
           NODE_PATH="$RUNNER_TEMP/portfolio-tests/node_modules" node tests/portfolio-browser.cjs
