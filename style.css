@@ -236,3 +236,6 @@ nav a[aria-current="location"]{text-decoration:underline;text-decoration-thickne
 .comic-card-label{display:grid;min-width:0;overflow-wrap:anywhere;gap:4px}
 .comic-card p{margin:0;padding:14px;line-height:1.55;overflow-wrap:anywhere}
 @media(max-width:640px){.comic-grid{grid-template-columns:minmax(0,1fr)}.comic-card summary{grid-template-columns:48px minmax(0,1fr) 20px;gap:8px}.comic-card .comic-symbol{width:48px;height:48px}.comic-card .comic-symbol svg{width:28px;height:28px}}
+
+/* Travel postcards: actual aspect ratio, no cropping, captions available at all widths. */
+.travel-postcards{margin:0 0 1.5rem;min-width:0;background:#fff;border:1px solid #aebfc2;padding:clamp(8px,2vw,20px)}.travel-postcards img{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:16/9;object-fit:contain}.travel-postcards figcaption{display:block;line-height:1.55;font-size:.875rem;overflow-wrap:anywhere;color:#33465b}.travel-grid li{min-width:0}.portrait figcaption{flex-wrap:wrap}
