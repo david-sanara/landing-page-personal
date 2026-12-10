@@ -61,5 +61,6 @@ const engine=process.env.BROWSER||'chromium';
    cases+=2;
   }
   console.log('ACCESSIBILITY_ADVANCED '+JSON.stringify({engine,cases,findings}));
+  assert.equal(findings.length,0,'Advanced accessibility layout or keyboard findings: '+JSON.stringify(findings));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

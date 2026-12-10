@@ -31,4 +31,6 @@ The existing Portfolio browser checks workflow runs Firebase deployment only on 
 
 The quality job runs `python3 scripts/audit-static.py` after production staging, checking canonical and alternate URLs, sitemap coverage and approved local runtime assets. The release verifier compares all staged files except the custom 404 (checked separately), checks security headers and rejects exposed development paths on Firebase. Lighthouse scores are lab results; real-device and assistive-technology reviews remain necessary. GitHub Pages is a public repository mirror, not subject to the Firebase allowlist. Do not put credentials or private content in the repository or its history.
 
-The advanced accessibility tests exercise keyboard navigation, 200% root text sizing, WCAG text-spacing overrides and forced colors in Chromium. Layout/focus observations are reported for review; they are not a certification or a substitute for real browser zoom and screen reader testing.
+The advanced accessibility tests exercise keyboard navigation, 200% root text sizing, WCAG text-spacing overrides and forced colors in Chromium. Layout/focus observations fail the browser job if found; they are not a certification or a substitute for real browser zoom and screen reader testing.
+
+See [the accessibility and release review](docs/accessibility-review.md) for the automated evidence, manual acceptance checks and Search Console setup.
