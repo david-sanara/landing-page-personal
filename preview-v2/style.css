@@ -165,3 +165,16 @@ nav a[aria-current="location"]{text-decoration:underline;text-decoration-thickne
 
 /* A keyboard focus remains visible even on a touchscreen or a hybrid device. */
 @media (hover:none) and (prefers-reduced-motion:no-preference){.page-index .half:focus-visible::after{display:block;opacity:1}.page-index .code:focus-visible::after{animation:portrait-scan 1.4s ease both}}
+
+/* Authentic project screenshots: maintain proportions, no clipping or layout shifts. */
+.page-projects .project-photo{margin:0 0 1.25rem;overflow:hidden;background:#e6edf7;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.page-projects .project-photo img{display:block;width:100%;height:auto;object-fit:contain;min-width:0}
+.page-projects:not(.page-case) .project-zarot .project-photo{aspect-ratio:1440/802}
+.page-projects:not(.page-case) .project-app .project-photo{aspect-ratio:16/10;background:#e5e9f1;padding:12px}
+.page-projects .project-app .project-photo img{width:auto;height:100%;max-width:100%;object-fit:contain}
+.case-screenshot{margin:clamp(24px,4vw,48px) 0;max-width:100%;padding:clamp(10px,2vw,24px);background:#fff;border:1px solid var(--line)}
+.case-screenshot img{display:block;height:auto;max-width:100%;margin-inline:auto}
+.case-screenshot.screenshot-zarot img{width:100%}
+.case-screenshot.screenshot-appxmen img{width:min(100%,320px)}
+.case-screenshot figcaption{display:block;font-size:.85rem;line-height:1.55;margin-top:12px;text-align:center;overflow-wrap:anywhere}
+@media(max-width:480px){.page-projects:not(.page-case) .project-app .project-photo{aspect-ratio:4/3}}

@@ -56,3 +56,16 @@ class MultipageTests(unittest.TestCase):
             size = int.from_bytes(data[offset+4:offset+8], "little")
             self.assertNotIn(kind, (b"EXIF", b"XMP "))
             offset += 8 + size + size % 2
+    def test_project_screenshots(self):
+        for name in ("zarot-preview.webp", "appxmen-preview.webp"):
+            with self.subTest(asset=name):
+                data = (ROOT / "../img" / name).read_bytes()
+                self.assertEqual(data[:4], b"RIFF")
+                self.assertEqual(data[8:12], b"WEBP")
+                self.assertLess(len(data), 300_000)
+                offset = 12
+                while offset + 8 <= len(data):
+                    kind = data[offset:offset+4]
+                    size = int.from_bytes(data[offset+4:offset+8], "little")
+                    self.assertNotIn(kind, (b"EXIF", b"XMP "))
+                    offset += 8 + size + size % 2
