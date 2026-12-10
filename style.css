@@ -331,3 +331,29 @@ header{gap:10px 24px}header nav a{white-space:normal}nav a[aria-current=page]{te
 @media(forced-colors:active){.chapter-spread,.ai-feature,.page-contact #contact{border:2px solid CanvasText}.ai-visual b,.ai-topics li{border-color:CanvasText}}
 /* Keep dark chapter keyboard focus visible, even against illustrations. */
 .exhibit-3 .chapter-spread a:focus-visible,.page-contact #contact a:focus-visible{outline:3px solid #f4cb92;box-shadow:none}
+
+/* Editorial rhythm: different visual treatments, one shared navigation. */
+.page-technologies .ai-feature{margin:clamp(16px,2.4vw,28px) 0}
+.page-technologies .lab-visual{max-width:290px;width:100%;margin-inline:auto}
+.page-technologies .lab-heading h1{max-width:none}
+.page-technologies .skill-module:hover{border-color:#2459ba}
+.page-human:not(.page-exhibit) #about>.copy{align-items:start}
+.page-human:not(.page-exhibit) .gallery-art img{object-fit:contain;background:#e6d6c3}
+.page-human:not(.page-exhibit) .gallery-entry:nth-child(2) .gallery-art{background:#242730}
+.page-human:not(.page-exhibit) .gallery-entry:nth-child(4) .gallery-art{background:#242730}
+.page-human:not(.page-exhibit) .gallery-entry:hover .gallery-label strong{text-decoration:underline;text-underline-offset:.25em}
+.page-human:not(.page-exhibit) .gallery-art{aspect-ratio:16/10}
+.page-exhibit .exhibit-0 .chapter-spread{--exhibit-field:#e3d2c4;--exhibit-accent:#704122}
+.page-exhibit .exhibit-1 .chapter-spread{--exhibit-field:#e2ebe6}
+.page-exhibit .exhibit-2 .chapter-spread{--exhibit-field:#f5dfb9}
+.page-exhibit .exhibit-4 .chapter-spread{--exhibit-field:#e9dfc8}
+.page-exhibit .exhibit-5 .chapter-spread{--exhibit-field:#dce9e9}
+.page-projects:not(.page-case) .project-portfolio{grid-column:2}
+.page-projects:not(.page-case) .project-zarot{align-self:start}
+.page-projects .project h2{font-size:clamp(1.7rem,3vw,2.8rem)}
+@media(min-width:1001px){.page-index .hero{gap:clamp(28px,4vw,70px)}.page-index .portrait{width:100%;max-width:500px}}
+@media(max-width:1000px){.page-human:not(.page-exhibit) #about>.copy{grid-template-columns:1fr}}
+@media(max-width:850px){.page-projects:not(.page-case) .project-portfolio{grid-column:auto}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.gallery-art img,.project-photo img{transition:transform .45s cubic-bezier(.2,.8,.2,1)}.project:hover .project-photo img{transform:scale(1.025)}.page-technologies .skill-module{transition:border-color .2s,background .2s}.page-technologies .skill-module[open]{background:#f8fbff}}
+/* Keep the original media fully visible rather than cropping project screenshots. */
+.page-projects .project-photo img{transform:none!important}
