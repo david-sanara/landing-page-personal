@@ -1,19 +1,24 @@
-const { chromium } = require('playwright');
+const { chromium, webkit, firefox } = require('playwright');
+const axe = require('@axe-core/playwright').default;
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
 (async () => {
   const pages = fs.readdirSync('.').filter(p => p.endsWith('.html') && !['cv.html','contacto.html','proyectos.html','sobremi.html'].includes(p));
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const engine = process.env.BROWSER || 'chromium';
+  const browser = await ({chromium,webkit,firefox}[engine]).launch({ headless: true });
   const errors = [];
   let checked = 0;
   try {
-    for (const width of [360, 768, 1024, 1440]) {
-      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce', isMobile: false });
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce', hasTouch: width < 900 });
       const page = await context.newPage();
+      const thirdParty = new Set();
+      page.on('request', req => { if (!req.url().startsWith('http://127.0.0.1:8000/') && !req.url().startsWith('data:')) thirdParty.add(req.url()); });
       for (const file of pages) {
         try {
+          thirdParty.clear();
           const response = await page.goto('http://127.0.0.1:8000/' + file, { waitUntil: 'domcontentloaded' });
           assert.equal(response.status(), 200);
           const result = await page.evaluate(async () => {
@@ -33,6 +38,11 @@ const assert = require('node:assert/strict');
           assert.equal(result.main, 1, 'one main landmark');
           assert.ok(result.nav.includes(file.endsWith('-en.html') ? 'technologies-en.html' : 'technologies.html'), 'AI navigation');
           assert.deepEqual(result.broken, [], 'broken images');
+          assert.deepEqual([...thirdParty], [], 'unexpected external requests');
+          if (width === 320 || width === 1440) {
+            const audit = await new axe({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+            assert.deepEqual(audit.violations.map(v=>({id:v.id, nodes:v.nodes.map(n=>n.target)})), [], 'automated WCAG findings');
+          }
           for (const href of result.links) {
             if (/^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(href)) continue;
             const target = href.split(/[?#]/)[0];
