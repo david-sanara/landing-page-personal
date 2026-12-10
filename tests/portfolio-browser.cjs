@@ -120,6 +120,19 @@ const assert = require('node:assert/strict');
             await page.keyboard.press('Enter');
             assert.equal(await page.evaluate(()=>document.activeElement.id),'main','skip link moves focus to content');
           }
+          if (/^code(-en)?\.html$/.test(file)) {
+            const stages = page.locator('.career-stage');
+            assert.equal(await stages.count(),4,'four career stages');
+            assert.equal(await page.locator('.career-learning li').count(),2,'additional training entries');
+            for (const stage of await stages.all()) {
+              await stage.locator('summary').focus();
+              await page.keyboard.press('Enter');
+              assert.ok(await stage.evaluate(el=>el.open),'career detail opens by keyboard');
+              assert.ok(await stage.locator('.career-detail').isVisible(),'career content visible');
+              await page.keyboard.press('Enter');
+              assert.ok(!(await stage.evaluate(el=>el.open)),'career detail closes by keyboard');
+            }
+          }
           if (file.startsWith('technologies')) {
             const module = page.locator('.skill-module').first();
             await module.locator('summary').focus();
@@ -139,12 +152,24 @@ const assert = require('node:assert/strict');
     const page = await context.newPage();
     try {
       await page.goto('http://127.0.0.1:8000/index.html');
+      await page.locator('.half.human').hover();
+      await page.waitForTimeout(800);
+      const orbitState=()=>page.locator('.portrait-orbit').evaluate(el=>{const s=getComputedStyle(el,'::after');return {left:s.left,distance:s.offsetDistance};});
+      const human=await orbitState();
       await page.locator('.half.code').hover();
       await page.waitForTimeout(800);
+      const code=await orbitState();
+      assert.notDeepEqual(human,code,'orbit marker changes side');
       assert.ok(await page.locator('.half.code').isVisible(),'animated portrait link visible');
       await page.locator('.half.code').click();
       await page.waitForURL('**/code.html');
-      console.log('Motion-enabled portrait interaction passed.');
+      console.log('Motion-enabled portrait interaction and orbit indicator passed.');
+      await page.goto('http://127.0.0.1:8000/human.html');
+      const card=page.locator('.gallery-entry').first();
+      await card.hover();
+      assert.equal(await card.locator('.gallery-art').evaluate(el=>getComputedStyle(el,'::after').display),'none','old shine removed');
+      await card.focus();
+      assert.ok(await card.evaluate(el=>el.matches(':focus')),'archive card keyboard focusable');
     } catch(e) {errors.push('motion-enabled portrait: '+e.message);}
     await context.close();
     if (engine === 'chromium' && process.env.SCREENSHOT_DIR && errors.length === 0) {

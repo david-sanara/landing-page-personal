@@ -571,3 +571,62 @@ img{max-inline-size:100%;block-size:auto}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){.ai-feature:hover .ai-center{box-shadow:0 0 20px #b4d7ff30;transition:box-shadow .3s ease}}
 @media(max-width:360px){header .brand{font-size:1.05rem}.ai-node{min-height:60px}.ai-node.ai-center{flex-basis:64px}.ai-visual{gap:4px}}
 @media(forced-colors:active){.mobile-menu summary,.ai-node{border:1px solid CanvasText}.mobile-links a[aria-current=page]{outline:1px solid CanvasText}}
+
+/* v2.6: an intentional orbit indicator, editorial archive and career disclosures. */
+.page-index .portrait-orbit::after{top:100%;left:50%;width:10px;height:10px;background:#24518a;transform:translate(-50%,-50%);opacity:.85}
+.page-index .portrait:has(.human:is(:hover,:focus-visible)) .portrait-orbit::after{top:50%;left:0%;background:#80592f;box-shadow:0 0 0 1px #80592f;opacity:1}
+.page-index .portrait:has(.code:is(:hover,:focus-visible)) .portrait-orbit::after{top:50%;left:100%;background:#24518a;box-shadow:0 0 0 1px #24518a;opacity:1}
+@supports(offset-path:ellipse(50% 50% at 50% 50%)){
+ .page-index .portrait .portrait-orbit::after,.page-index .portrait:has(.half:is(:hover,:focus-visible)) .portrait-orbit::after{top:0;left:0;transform:none;offset-path:ellipse(50% 50% at 50% 50%);offset-anchor:center;offset-rotate:0deg;offset-distance:25%}
+ .page-index .portrait:has(.human:is(:hover,:focus-visible)) .portrait-orbit::after{offset-distance:50%}
+ .page-index .portrait:has(.code:is(:hover,:focus-visible)) .portrait-orbit::after{offset-distance:0%}
+}
+.page-human:not(.page-exhibit) #about .gallery-art::after{display:none!important}
+.page-human:not(.page-exhibit) #about .gallery-art::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border:1px solid transparent}
+.page-human:not(.page-exhibit) #about .gallery-entry{--archive-accent:#68472a;border-bottom:1px solid var(--line);isolation:isolate}
+.page-human:not(.page-exhibit) #about .gallery-entry:nth-child(even){--archive-accent:#24518a}
+.page-human:not(.page-exhibit) #about .gallery-entry:is(:hover,:focus-visible){border-bottom-color:var(--archive-accent)}
+.page-human:not(.page-exhibit) #about .gallery-entry:is(:hover,:focus-visible) .gallery-art::before{inset:6px;border-color:#fff;box-shadow:0 0 0 1px #17233a70}
+.page-human:not(.page-exhibit) #about .gallery-entry:is(:hover,:focus-visible) .gallery-label strong{color:var(--archive-accent);text-decoration:underline;text-underline-offset:.2em}
+.page-human:not(.page-exhibit) #about .gallery-arrow{right:4px;bottom:15px;display:grid;place-items:center;width:25px;height:25px;border:1px solid transparent;border-radius:50%}
+.page-human:not(.page-exhibit) #about .gallery-entry:is(:hover,:focus-visible) .gallery-arrow{color:#fff;background:var(--archive-accent);border-color:var(--archive-accent)}
+.page-human:not(.page-exhibit) #about .gallery-label{padding-right:34px}
+.page-code .career-hint{margin:1.6rem 0 0;font-size:.85rem;font-weight:700;color:#315b8e}
+.page-code .timeline{align-items:start;gap:12px;margin:12px 0 24px}
+.page-code .timeline li{padding:0;border-top:0;min-width:0}
+.page-code .timeline li::before{display:none}
+.career-stage{border:1px solid var(--line);border-top:3px solid #24518a;background:#fff;min-width:0}
+.career-stage summary{display:grid;grid-template-columns:24px minmax(0,1fr) 22px;gap:8px;align-items:start;padding:14px 12px;min-height:84px;cursor:pointer;list-style:none}
+.career-stage summary::-webkit-details-marker{display:none}
+.career-num{font:700 .75rem/1.5 monospace;color:#24518a;margin-top:3px}
+.career-heading{display:grid;gap:5px;line-height:1.3}
+.career-heading strong{font-size:1.05rem}
+.career-heading small{font-size:.8rem;font-weight:400;color:#33465b;line-height:1.45}
+.career-toggle{width:20px;height:20px;position:relative;border:1px solid #24518a;border-radius:50%;margin-top:3px;color:#24518a}
+.career-toggle::before,.career-toggle::after{content:"";position:absolute;top:50%;left:50%;width:10px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
+.career-toggle::after{transform:translate(-50%,-50%) rotate(90deg)}
+.career-stage[open] .career-toggle::after{display:none}
+.career-stage[open] summary{border-bottom:1px solid var(--line);background:#f0f3f6}
+.career-stage summary:is(:hover,:focus-visible){background:#e8eef5}
+.career-detail{padding:12px 14px;overflow-wrap:anywhere}
+.page-code .career-detail p{font-size:.9rem;line-height:1.6;margin:0 0 10px}
+.page-code .career-detail p:last-child{margin-bottom:0}
+.career-learning{margin:1.5rem 0;padding:16px;border:1px solid var(--line);background:#fff}
+.career-learning h2{font-size:1.2rem;line-height:1.3;margin:0 0 10px}
+.career-learning ul{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.career-learning li{border-left:2px solid #24518a;padding-left:12px;font-size:.9rem;line-height:1.5}
+.career-learning small{display:block;color:#33465b;font-size:.8rem}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .page-index .portrait-orbit::after{transition:offset-distance .65s cubic-bezier(.2,.8,.2,1),top .65s ease,left .65s ease,background-color .3s ease}
+ .page-human:not(.page-exhibit) #about .gallery-art::before{transition:inset .32s ease,border-color .32s ease,box-shadow .32s ease}
+ .page-human:not(.page-exhibit) #about .gallery-entry{transition:transform .32s ease,border-color .32s ease}
+ .page-human:not(.page-exhibit) #about .gallery-entry:is(:hover,:focus-visible){transform:translateY(-3px)}
+ .page-human:not(.page-exhibit) #about .gallery-entry:is(:hover,:focus-visible) .gallery-art img{transform:scale(1.045)}
+ .page-human:not(.page-exhibit) #about .gallery-arrow{transition:background .25s ease,transform .25s ease}
+ .page-human:not(.page-exhibit) #about .gallery-entry:is(:hover,:focus-visible) .gallery-arrow{transform:translate(2px,-2px)}
+}
+@media(max-width:520px){.page-code .timeline{grid-template-columns:minmax(0,1fr)}.career-stage summary{min-height:64px}.career-learning{padding:14px}}
+@media(forced-colors:active){.career-toggle{border-color:CanvasText}.career-toggle::before,.career-toggle::after{background:CanvasText}.page-human:not(.page-exhibit) #about .gallery-art::before{display:none}}
+
+/* Credentials: local, lightweight badge; training names remain readable without images. */
+.career-learning .credential-badge{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px}.credential-badge img{width:64px;height:64px;object-fit:contain}.career-stage .career-detail p+ p{margin-top:10px}
