@@ -17,3 +17,16 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Check JavaScript syntax
         run: node --check prototype/interaction.js
+      - name: Prepare isolated preview
+        run: |
+          mkdir -p preview/prototype preview/img
+          cp prototype/index.html prototype/en.html prototype/style.css prototype/interaction.js preview/prototype/
+          cp img/boton1humano.png img/boton2tech.png preview/img/
+          printf '%s\n' 'Open prototype/index.html in your browser. This is a development preview, not the published website.' > preview/README.txt
+      - name: Upload preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: human-code-preview
+          path: preview/
+          retention-days: 7
+          if-no-files-found: error
