@@ -1,7 +1,7 @@
 name: Portfolio checks
 on:
   push:
-    branches: ['feature/portfolio-v2']
+    branches: ['feature/portfolio-v2', 'feature/project-showcases']
   workflow_dispatch:
 concurrency:
   group: portfolio-checks-${{ github.ref }}
