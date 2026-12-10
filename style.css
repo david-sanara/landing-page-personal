@@ -843,3 +843,35 @@ body>header{position:sticky;top:0;z-index:20;flex:none;background:inherit}
  body:not(.page-index)>main{animation:none!important}
  .page-index .half{transition:none!important}
 }
+
+/* Accessibility: respect user contrast preferences and keep keyboard targets clear
+   of the persistent navigation. These rules do not change the default palette. */
+html:has(header .mobile-menu[open]){scroll-padding-top:calc(84px + min(45vh,18rem))}
+header .mobile-links{max-height:min(45vh,18rem);max-height:min(45dvh,18rem)}
+header .brand,.mobile-menu summary{overflow-wrap:anywhere;white-space:normal}
+footer a{display:inline-flex;align-items:center;min-height:24px}
+@media(max-height:320px){
+ body>header{position:relative;top:auto}
+ html,html:has(header .mobile-menu[open]){scroll-padding-top:0}
+}
+@media(prefers-contrast:more){
+ a:not(.brand){text-decoration:underline;text-underline-offset:.2em}
+ a:focus-visible,summary:focus-visible{outline-width:4px}
+ .career-stage,.tech-module,.contact-links a,.chapter-nav a,.doorways a{border:2px solid currentColor}
+ .tech-tags li{border-color:currentColor}
+ .page-index .half span{display:block;background:#17233a;color:white;border:2px solid white}
+}
+@media(forced-colors:active){
+ body>header{background:Canvas;color:CanvasText}
+ a:focus-visible,summary:focus-visible,.page-index .half:focus-visible,
+ .page-human:not(.page-exhibit) #about .gallery-entry:focus-visible,
+ .page-technologies .tech-module summary:focus-visible,
+ .exhibit-3 .chapter-spread a:focus-visible,.page-contact #contact a:focus-visible{
+  outline:3px solid Highlight;box-shadow:none
+ }
+ .page-index .half span{display:block;background:Canvas;color:CanvasText;border:2px solid CanvasText}
+ .page-index .half{border:1px solid CanvasText}
+ .page-index .half::after,.portrait-orbit,.stage-grid{display:none!important}
+ .career-stage,.tech-module,.contact-links a,.doorways a,.tech-tags li{border:1px solid CanvasText}
+ a:not(.brand){text-decoration:underline}
+}

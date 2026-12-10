@@ -32,6 +32,7 @@ jobs:
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/portfolio-http.log 2>&1 &
           NODE_PATH="$RUNNER_TEMP/portfolio-tests/node_modules" node tests/portfolio-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/portfolio-tests/node_modules" node tests/portfolio-accessibility.cjs
       - name: Save visual review screenshots
         if: matrix.browser == 'chromium'
         uses: actions/upload-artifact@v4
