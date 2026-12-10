@@ -95,3 +95,53 @@ a:focus-visible,summary:focus-visible{outline:3px solid #163b7d;outline-offset:3
 
 /* Accessible reading page and utility footer. */
 .accessibility-content .copy{margin-top:2rem;max-width:76ch}.accessibility-content h2{margin-top:2.2rem;margin-bottom:.75rem;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.2}.accessibility-content ul{padding-inline-start:1.35em}.accessibility-content li+li{margin-top:.65em}.footer-links{display:flex;flex-wrap:wrap;gap:0 1.25rem;align-items:center}main[tabindex="-1"]:focus{outline:none}.skip:focus-visible{outline:3px solid #163b7d;outline-offset:3px}
+
+/* Individual exhibition art direction; preserve the approved homepage. */
+nav a[aria-current="location"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.page-exhibit .exhibit-page{--exhibit-ink:#17233a;--exhibit-field:#f1ddc2;--exhibit-accent:#845331}
+.page-exhibit .exhibit-0{--exhibit-field:#e9cfb8;--exhibit-accent:#79452d}
+.page-exhibit .exhibit-1{--exhibit-field:#d9e7db;--exhibit-accent:#285941}
+.page-exhibit .exhibit-2{--exhibit-field:#f7d8ab;--exhibit-accent:#754618}
+.page-exhibit .exhibit-3{--exhibit-field:#e3dee7;--exhibit-accent:#59436c}
+.page-exhibit .exhibit-4{--exhibit-field:#ecdfca;--exhibit-accent:#70542f}
+.exhibit-heading{padding:clamp(20px,4vw,48px);background:var(--exhibit-field);position:relative;isolation:isolate;border-top:4px solid var(--exhibit-accent)}
+.exhibit-heading h1{color:var(--exhibit-ink)}
+.exhibit-heading .index{color:var(--exhibit-accent)}
+.feature-art{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 40%,#fffdf7,var(--exhibit-field));box-shadow:none;border:1px solid #17233a22;max-width:none;min-width:0;width:100%}
+.feature-art::after{content:"";position:absolute;inset:auto 12% 9%;height:8%;background:#17233a20;filter:blur(8px);border-radius:50%;z-index:-1}
+.feature-art svg{width:90%;filter:drop-shadow(0 10px 9px #17233a25)}
+.exhibit-body{margin-inline:auto;max-width:76ch}
+.exhibit-body h2{margin-top:2rem;font-size:clamp(1.4rem,3vw,2.4rem);line-height:1.15}
+.exhibit-body .game-history{max-width:100%;margin-block:1.4rem 2rem}
+.exhibit-body .game-art{height:clamp(60px,8vw,95px);background:#dce7dc;border:1px solid #7d9786}
+.exhibit-body .game-art::after{display:none}
+.game-art span,.game-art i,.game-art b{display:block;position:absolute}
+.game-art.art-0 span{left:15%;right:15%;top:10%;height:56%;background:#34474a;border:5px solid #929c91;border-radius:4px}
+.game-art.art-0 i{left:24%;right:24%;top:22%;height:30%;background:repeating-linear-gradient(0deg,#294b37 0 3px,#9ab9a0 3px 4px)}
+.game-art.art-0 b{left:9%;right:9%;bottom:10%;height:20%;background:repeating-linear-gradient(90deg,#555 0 4px,#c3c4b8 4px 7px);transform:perspective(45px) rotateX(18deg)}
+.game-art.art-1 span{left:10%;right:10%;top:15%;height:44%;border-radius:7px;background:#a4a2b3;border:4px solid #77788b}
+.game-art.art-1 i{left:26%;right:26%;top:23%;height:10%;background:#343947}
+.game-art.art-1 b{left:27%;right:27%;bottom:8%;height:25%;border-radius:40%;background:#cbc9d3;box-shadow:inset 8px 0 #77778c}
+.game-art.art-2 span{left:18%;right:18%;top:8%;bottom:8%;background:#b4b8bf;border:4px solid #7d858c;border-radius:5px}
+.game-art.art-2 i{width:35%;aspect-ratio:1;left:32.5%;top:17%;border:2px solid #69737f;border-radius:50%;background:#d4d7da}
+.game-art.art-3{background:linear-gradient(#9fb9c9,#e4d7bd)}
+.game-art.art-3 span{inset:10% 0 0;background:#526b72;clip-path:polygon(0 100%,0 60%,28% 0,48% 55%,72% 5%,100% 65%,100% 100%)}
+.game-art.art-3 i{inset:40% 0 0;background:#29484c;clip-path:polygon(0 100%,0 60%,25% 35%,45% 80%,70% 0,100% 60%,100% 100%)}
+.game-art.art-4{background:#263f46}
+.game-art.art-4 span{width:42%;aspect-ratio:1;top:17%;left:29%;border:2px solid #f1ce95;transform:rotate(45deg)}
+.game-art.art-4 i{width:34%;aspect-ratio:1;top:23%;left:33%;border:1px solid #b5dce2;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+ .page-exhibit .feature-art svg{animation:exhibit-reveal .65s cubic-bezier(.2,.8,.2,1) both}
+ .page-exhibit .exhibit-1 .feature-art svg{animation-name:game-reveal}
+ .page-exhibit .exhibit-2 .feature-art svg{animation-name:comic-reveal}
+ .page-exhibit .exhibit-3 .feature-art svg{animation-name:cinema-reveal}
+ .page-exhibit .exhibit-4 .feature-art svg{animation-name:book-reveal}
+}
+@keyframes exhibit-reveal{from{opacity:0;transform:scale(.92) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes game-reveal{from{opacity:0;transform:translateY(12px);clip-path:inset(0 0 65% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes comic-reveal{from{opacity:0;transform:translateX(-20px) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes cinema-reveal{from{opacity:0;clip-path:inset(40% 0 40% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes book-reveal{from{opacity:0;transform:perspective(600px) rotateY(-16deg)}to{opacity:1;transform:none}}
+@media(max-width:780px){.exhibit-heading{padding:clamp(16px,4vw,28px)}.feature-art{max-width:480px;margin-inline:auto}}
+@media(hover:none){.half:hover,.split:has(.human:hover) .code,.split:has(.code:hover) .human{filter:none}.page-index .half:hover:after{opacity:0;animation:none}.gallery-entry:hover .gallery-art svg{transform:none}}
+@media(forced-colors:active){.exhibit-heading{border-color:CanvasText}.feature-art svg{filter:none}}

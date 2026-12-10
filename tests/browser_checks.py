@@ -79,6 +79,9 @@ try:
                 page.goto(base+"index.html")
                 page.keyboard.press("Tab")
                 assert page.locator(".skip").evaluate("(el) => el === document.activeElement")
+                page.keyboard.press("Enter")
+                assert page.locator("main").evaluate("(e) => e === document.activeElement")
+                assert page.url.endswith("#main")
                 page.locator(".half.human").click()
                 assert page.url.endswith("/human.html")
                 page.locator('a[href="games.html"]').click()
@@ -108,6 +111,27 @@ try:
                     page.add_style_tag(content="html { font-size: 200% !important; }")
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (engine,name,suffix,"enlarged text overflow")
             enlarged.close()
+            # Real touch input, rather than only resizing a desktop viewport.
+            if engine != "firefox":
+                touch = browser.new_context(viewport={"width":390,"height":844}, has_touch=True, is_mobile=True, reduced_motion="reduce")
+                page = touch.new_page()
+                page.goto(base+"index.html")
+                page.locator(".half.human").tap()
+                assert page.url.endswith("/human.html")
+                page.locator('a[href="games.html"]').tap()
+                assert page.url.endswith("/games.html")
+                page.locator('a[href="accessibility.html"]').tap()
+                assert page.url.endswith("/accessibility.html")
+                touch.close()
+            # Core navigation must also work when JavaScript is unavailable.
+            plain = browser.new_context(java_script_enabled=False, viewport={"width":390,"height":844}, reduced_motion="reduce")
+            page = plain.new_page()
+            page.goto(base+"index.html")
+            page.locator(".half.code").click()
+            assert page.url.endswith("/code.html")
+            page.locator(".skill-module summary").first.click()
+            assert page.locator(".skill-module").first.get_attribute("open") is not None
+            plain.close()
             browser.close()
         for violation in violations:
             print("A11Y", violation, flush=True)
