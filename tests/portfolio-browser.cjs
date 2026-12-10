@@ -139,6 +139,10 @@ const assert = require('node:assert/strict');
         for (const stem of galleryPages) {
           await p.goto('http://127.0.0.1:8000/'+stem+'.html',{waitUntil:'load'});
           await p.evaluate(async()=>{for(const img of document.images)img.loading='eager';await Promise.all([...document.images].map(img=>img.decode().catch(()=>{})));await document.fonts.ready;});
+          await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+          for (const img of await p.locator('main img').all()) {
+            assert.ok(await img.evaluate(el=>el.complete && el.naturalWidth>0),'screenshot image loaded: '+stem);
+          }
           await p.screenshot({path:path.join(out,label+'-'+stem+'.png'),fullPage:true,animations:'disabled'});
         }
         await c.close();

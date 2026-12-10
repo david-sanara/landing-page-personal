@@ -524,3 +524,8 @@ img{max-inline-size:100%;block-size:auto}
 @media(max-width:600px){.page-projects:not(.page-case) .project-gallery{grid-template-columns:minmax(0,1fr)}.page-projects:not(.page-case) .project-gallery .project-zarot{grid-column:auto}.page-projects:not(.page-case) .project-gallery .zarot-art{aspect-ratio:1440/802}.page-projects:not(.page-case) #projects>div:first-child{display:block}.portfolio-mark{font-size:clamp(1.25rem,6vw,2.7rem)}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.portfolio-art img{transition:transform .35s ease}.project-portfolio:is(:hover,:focus-within) .portfolio-art img{transform:translateY(-3px)}}
 @media(forced-colors:active){.portfolio-art{border:2px solid CanvasText}.portfolio-mark i{color:CanvasText}}
+
+/* Travel: avoid filter/compositor interaction on the full postcard mosaic. */
+.chapter-media .travel-postcards{filter:none;isolation:auto}
+.chapter-media .travel-postcards::before{display:none}
+.chapter-media .travel-postcards img{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;opacity:1;visibility:visible;box-shadow:0 6px 16px #17233a18}
