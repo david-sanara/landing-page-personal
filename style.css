@@ -636,3 +636,10 @@ img{max-inline-size:100%;block-size:auto}
 .page-index .human{background-size:234.833659% 120%;background-position:14.833091% center}
 .page-index .code{background-size:245.398773% 120%;background-position:86.244726% center}
 .page-index .split{border:1px solid #17233a24}
+
+/* v2.7 — clear link affordance without decorative arrow badges. */
+.page-human:not(.page-exhibit) #about .gallery-label{padding-inline:4px}
+.page-human:not(.page-exhibit) #about .gallery-label strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.page-human:not(.page-exhibit) #about .gallery-entry{cursor:pointer}
+.page-human:not(.page-exhibit) #about .gallery-entry:focus-visible{outline:3px solid #24518a;outline-offset:4px}
+@media(forced-colors:active){.page-human:not(.page-exhibit) #about .gallery-entry:focus-visible{outline-color:Highlight}}

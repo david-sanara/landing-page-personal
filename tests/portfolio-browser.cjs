@@ -66,6 +66,8 @@ const assert = require('node:assert/strict');
           }
           if (/^human(-en)?\.html$/.test(file)) {
             assert.equal(await page.locator('#about > .museum .gallery-entry').count(),6,'all six archive exhibits in dedicated gallery');
+            assert.equal(await page.locator('#about .gallery-arrow').count(),0,'decorative gallery arrows removed');
+            assert.equal(await page.locator('#about .gallery-entry[href]').count(),6,'six real gallery links retained');
             assert.equal(await page.locator('#about > .human-story').count(),1,'biography preserved');
           }
           if (/^projects(-en)?\.html$/.test(file)) {
@@ -123,6 +125,9 @@ const assert = require('node:assert/strict');
           if (/^code(-en)?\.html$/.test(file)) {
             const stages = page.locator('.career-stage');
             assert.equal(await stages.count(),4,'four career stages');
+            assert.match(await stages.first().locator('summary').innerText(),/VASS/,'current software role comes first');
+            assert.match(await stages.last().locator('summary').innerText(),/UOC/,'tourism comes last');
+            assert.deepEqual(await page.locator('.career-num').allTextContents(),['01','02','03','04'],'career display order');
             assert.equal(await page.locator('.career-learning li').count(),2,'additional training entries');
             for (const stage of await stages.all()) {
               await stage.locator('summary').focus();
