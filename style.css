@@ -192,3 +192,31 @@ nav a[aria-current="location"]{text-decoration:underline;text-decoration-thickne
 .page-projects .project-photo img,.page-projects .project-app .project-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;box-sizing:border-box}
 .page-projects .project-app .project-photo img{padding:12px}
 .case-screenshot img{object-fit:contain;height:auto}
+
+/* Original comic universe: high-contrast ink, halftone and progressive disclosures. */
+.comic-universe{margin:clamp(28px,6vw,80px) 0;color:#17233a;min-width:0}
+.comic-intro{max-width:76ch;margin:0 auto 2rem;line-height:1.7}
+.comic-intro h2{margin-bottom:1rem}
+.comic-group{margin:2rem 0;--comic-accent:#254d89;--comic-bg:#dce7f8}
+.comic-villains{--comic-accent:#803b48;--comic-bg:#f3e0df}
+.comic-mysteries{--comic-accent:#564270;--comic-bg:#e9e3f1}
+.comic-group h3{border-bottom:3px solid #17233a;padding-bottom:.7rem;margin-bottom:1rem;font-size:clamp(1.35rem,3vw,2rem)}
+.comic-count{font:700 .8rem Arial,sans-serif;color:var(--comic-accent)}
+.comic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;align-items:start}
+.comic-card{min-width:0;background:#fffaf0;border:2px solid #17233a;box-shadow:3px 3px 0 #17233a}
+.comic-card summary{display:grid;grid-template-columns:56px minmax(0,1fr) 22px;gap:12px;align-items:center;padding:12px;min-height:84px;cursor:pointer;list-style:none}
+.comic-card summary::-webkit-details-marker{display:none}
+.comic-symbol{display:grid;place-items:center;aspect-ratio:1;background:radial-gradient(circle,#17233a22 1px,transparent 1.5px) 0 0/6px 6px,var(--comic-bg);border:1px solid #17233a;color:var(--comic-accent)}
+.comic-symbol svg{width:72%;height:auto}
+.comic-card-label{min-width:0;display:grid;gap:.3rem;overflow-wrap:anywhere;line-height:1.35}
+.comic-card-label strong{font-size:1.06rem}
+.comic-card-label span{font-size:.84rem;color:var(--comic-accent)}
+.comic-plus{font-size:1.5rem;font-weight:bold;text-align:center;transition:transform .2s}
+.comic-card[open] .comic-plus{transform:rotate(45deg)}
+.comic-card[open] summary{border-bottom:1px solid #17233a}
+.comic-card p{padding:14px;line-height:1.6;overflow-wrap:anywhere}
+.comic-card summary:hover{background:#fff}
+.comic-note{font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);padding-top:1rem;max-width:80ch}
+@media(max-width:480px){.comic-card summary{grid-template-columns:46px minmax(0,1fr) 20px;gap:8px}}
+@media(prefers-reduced-motion:reduce){.comic-card[open] .comic-plus{transform:none}}
+@media(forced-colors:active){.comic-card,.comic-symbol{border-color:CanvasText;box-shadow:none}.comic-symbol{color:CanvasText}}
