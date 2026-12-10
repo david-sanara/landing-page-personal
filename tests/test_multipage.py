@@ -22,7 +22,7 @@ class Document(HTMLParser):
 class MultipageTests(unittest.TestCase):
     def test_documents(self):
         for suffix, lang in (("", "es"), ("-en", "en")):
-            for name in ("index", "human", "code", "projects", "contact", "music", "games", "comics", "cinema", "books", "zarot", "appxmen", "human-code", "accessibility"):
+            for name in ("index", "human", "code", "projects", "contact", "music", "games", "comics", "cinema", "books", "zarot", "appxmen", "human-code", "accessibility", "travel"):
                 with self.subTest(page=name+suffix):
                     path = ROOT / (name+suffix+".html")
                     p = Document(path)

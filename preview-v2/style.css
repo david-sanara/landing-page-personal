@@ -220,3 +220,6 @@ nav a[aria-current="location"]{text-decoration:underline;text-decoration-thickne
 @media(max-width:480px){.comic-card summary{grid-template-columns:46px minmax(0,1fr) 20px;gap:8px}}
 @media(prefers-reduced-motion:reduce){.comic-card[open] .comic-plus{transform:none}}
 @media(forced-colors:active){.comic-card,.comic-symbol{border-color:CanvasText;box-shadow:none}.comic-symbol{color:CanvasText}}
+
+/* Travel archive: text-first, responsive destination cards. */
+.page-exhibit .exhibit-5{--exhibit-field:#dce9e9;--exhibit-accent:#285863}.travel-archive{margin:2rem 0;min-width:0}.travel-archive h2{margin-bottom:1.2rem}.travel-grid{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}.travel-grid li{display:grid;gap:.45rem;background:#fff;border:1px solid #aebfc2;padding:1rem;overflow-wrap:anywhere;min-width:0}.travel-grid li .index{margin:0;color:#285863}.travel-grid li strong{font-size:1.2rem}.travel-grid li>span:last-child{font-size:.9rem}
