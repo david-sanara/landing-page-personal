@@ -34,7 +34,7 @@ class PrototypeTests(unittest.TestCase):
                 self.assertEqual(len(p.ids), len(set(p.ids)))
                 self.assertTrue({"main","about","experience","projects","contact"}.issubset(p.ids))
                 self.assertNotIn("form", p.tags)
-                self.assertEqual(p.tags.count("details"), 4)
+                self.assertEqual(p.tags.count("details"), 5)
                 for link in p.links:
                     self.assertTrue(link)
                     if link.startswith("#"): self.assertIn(link[1:], p.ids)
