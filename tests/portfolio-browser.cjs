@@ -94,8 +94,8 @@ const assert = require('node:assert/strict');
             assert.equal(metadata.ogTitle,metadata.title,'social title matches title');
             assert.equal(metadata.ogDescription,metadata.description,'social description matches description');
             assert.equal(metadata.ogUrl,metadata.canonical,'social URL matches canonical');
-            assert.equal(metadata.canonical,'https://david-sanara.github.io/landing-page-personal/'+(file==='index.html'?'':file));
-            assert.ok(metadata.ogImage?.startsWith('https://david-sanara.github.io/landing-page-personal/img/'),'local social image');
+            assert.equal(metadata.canonical,'https://david-sanara.web.app/'+(file==='index.html'?'':file));
+            assert.ok(metadata.ogImage?.startsWith('https://david-sanara.web.app/img/'),'local social image');
             assert.ok(fs.existsSync(path.resolve('img',metadata.ogImage.split('/').pop())),'social image exists');
             assert.deepEqual(metadata.alternates.sort(),['en','es','x-default'],'bilingual alternate links');
           }

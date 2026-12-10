@@ -55,6 +55,8 @@ jobs:
         run: |
           python3 scripts/prepare-hosting.py --production
           python3 -c 'import json,pathlib,xml.etree.ElementTree as E; p=pathlib.Path("dist-hosting"); c=json.load(open("firebase.production.json"))["hosting"]; assert c["site"]=="david-sanara"; assert c["public"]==p.name; assert not any(h["key"].lower()=="x-robots-tag" for rule in c["headers"] for h in rule["headers"]); urls=[n.text for n in E.parse(p/"sitemap.xml").getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]; assert len(urls)==32 and len(set(urls))==32; assert all(u.startswith("https://david-sanara.web.app/") for u in urls); assert "https://david-sanara.web.app/sitemap.xml" in (p/"robots.txt").read_text(); assert "https://david-sanara.web.app/" in (p/"index.html").read_text()'
+      - name: Audit staged production HTML and SEO
+        run: python3 scripts/audit-static.py
       - name: Inspect production HTTPS and security headers
         run: |
           set -eu
@@ -69,7 +71,7 @@ jobs:
       - name: Check crawl controls independently of Lighthouse CSP
         run: |
           set -eu
-          for url in 'https://david-sanara.github.io/robots.txt' 'https://david-sanara.github.io/landing-page-personal/sitemap.xml'; do
+          for url in 'https://david-sanara.web.app/robots.txt' 'https://david-sanara.web.app/sitemap.xml'; do
             echo "CRAWL_URL $url"
             status=$(curl --proto '=https' --tlsv1.2 -sSL --max-time 30 -o "$RUNNER_TEMP/crawl-response.txt" -w '%{http_code}' "$url")
             echo "CRAWL_STATUS $status"
@@ -99,7 +101,7 @@ jobs:
         run: |
           set -eu
           report="$RUNNER_TEMP/lh-public-seo.json"
-          "$RUNNER_TEMP/portfolio-lighthouse/node_modules/.bin/lighthouse" 'https://david-sanara.github.io/landing-page-personal/' --quiet --chrome-flags="--headless --no-sandbox" --only-categories=seo --output=json --output-path="$report"
+          "$RUNNER_TEMP/portfolio-lighthouse/node_modules/.bin/lighthouse" 'https://david-sanara.web.app/' --quiet --chrome-flags="--headless --no-sandbox" --only-categories=seo --output=json --output-path="$report"
           node -e 'const r=require(process.argv[1]); console.log("PUBLIC_SEO",JSON.stringify({score:Math.round(r.categories.seo.score*100),failed:r.categories.seo.auditRefs.map(x=>r.audits[x.id]).filter(a=>a.score!==null&&a.score<1).map(a=>({id:a.id,explanation:a.explanation,displayValue:a.displayValue,items:a.details?.items?.slice(0,4)}))})); if(r.runtimeError) process.exit(1);' "$report"
 
   firebase-live:

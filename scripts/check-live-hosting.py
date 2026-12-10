@@ -14,9 +14,7 @@ SECURITY = {
     "referrer-policy": "no-referrer",
     "permissions-policy": "camera=()",
 }
-FILES = ["index.html", "index-en.html", "human.html", "human-en.html",
-         "travel.html", "travel-en.html", "technologies.html", "technologies-en.html",
-         "style.css", "img/human-code-portrait.webp", "robots.txt", "sitemap.xml"]
+FILES = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*") if p.is_file() and p.name != "404.html")
 
 def check():
     for name in FILES:
@@ -34,6 +32,13 @@ def check():
             raise AssertionError("Expected HTTP 404")
     except HTTPError as error:
         assert error.code == 404 and b"Human &amp; Code" in error.read(), "Custom 404 missing"
+    for path in [".git/config", ".firebaserc", "firebase.json", "firebase.production.json", ".github/workflows/portfolio-browser.yml", "scripts/prepare-hosting.py", "tests/portfolio-browser.cjs", "README.md", ".env"]:
+        try:
+            with urlopen(ORIGIN + path, timeout=15):
+                raise AssertionError("Unexpected public development path: " + path)
+        except HTTPError as error:
+            assert error.code in (403, 404), (path, error.code)
+    print("Nine development or credential-related paths denied or absent.")
     print(f"Live Firebase verified: {len(FILES)} exact files, HTTP security headers and custom 404")
 
 for attempt in range(5):
