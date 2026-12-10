@@ -1,5 +1,5 @@
 const { chromium, webkit, firefox } = require('playwright');
-const axe = require('@axe-core/playwright').default;
+const axeSource = require('axe-core').source;
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -36,11 +36,15 @@ const assert = require('node:assert/strict');
           assert.ok(result.width <= width + 1, 'horizontal overflow: ' + result.width);
           assert.equal(result.h1, 1, 'one main heading');
           assert.equal(result.main, 1, 'one main landmark');
+          assert.ok(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'), 'CSP exists');
+          assert.equal(await page.locator('meta[name="referrer"]').getAttribute('content'), 'no-referrer');
           assert.ok(result.nav.includes(file.endsWith('-en.html') ? 'technologies-en.html' : 'technologies.html'), 'AI navigation');
           assert.deepEqual(result.broken, [], 'broken images');
           assert.deepEqual([...thirdParty], [], 'unexpected external requests');
           if (width === 320 || width === 1440) {
-            const audit = await new axe({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+            // Evaluate the test library through the browser automation channel, without disabling CSP.
+            await page.evaluate(axeSource);
+            const audit = await page.evaluate(async () => window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
             assert.deepEqual(audit.violations.map(v=>({id:v.id, nodes:v.nodes.map(n=>n.target)})), [], 'automated WCAG findings');
           }
           for (const href of result.links) {
