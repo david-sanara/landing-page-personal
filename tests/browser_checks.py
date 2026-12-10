@@ -11,6 +11,7 @@ OUT = ROOT / "browser-results"
 OUT.mkdir(exist_ok=True)
 AXE = Path(os.environ["AXE_PATH"]) if "AXE_PATH" in os.environ else None
 violations = []
+VIEWPORTS = ((1920,1080),(1644,928),(1440,900),(1280,800),(1024,768),(1000,800),(1001,800),(834,1194),(768,1024),(844,390),(430,932),(390,844),(360,800),(320,700))
 PAGES = ("index", "human", "code", "projects", "contact", "music", "games",
          "comics", "cinema", "books", "zarot", "appxmen", "human-code")
 
@@ -24,7 +25,7 @@ try:
     with sync_playwright() as p:
         for engine in ("chromium", "firefox", "webkit"):
             browser = getattr(p, engine).launch()
-            for width, height in ((1440, 900), (768, 1024), (390, 844), (320, 700)):
+            for width, height in VIEWPORTS:
                 context = browser.new_context(viewport={"width": width, "height": height}, reduced_motion="reduce")
                 page = context.new_page()
                 errors = []
@@ -45,6 +46,26 @@ try:
                         assert page.locator("h1").count() == 1
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (engine,width,name,suffix,"overflow")
                         assert page.locator("main").is_visible()
+                        # A document can fit the viewport while a title overlaps its neighbour.
+                        bad = page.evaluate("""() => [...document.querySelectorAll('main h1, main h2, main h3')].flatMap(el => {
+                          const box = el.getBoundingClientRect();
+                          const range = document.createRange(); range.selectNodeContents(el);
+                          return [...range.getClientRects()].filter(r => r.width > 0 && (r.left < box.left-3 || r.right > box.right+3)).map(r => el.textContent.trim());
+                        })""")
+                        assert not bad, (engine, width, name, suffix, "heading escapes its box", bad)
+                        overlaps = page.evaluate("""() => [...document.querySelectorAll('.section, .hero, .exhibit-heading')].flatMap(grid => {
+                          const heading = grid.querySelector('h1'); if (!heading) return [];
+                          const owner = [...grid.children].find(el => el.contains(heading));
+                          if (!owner) return [];
+                          const range = document.createRange(); range.selectNodeContents(heading);
+                          const siblings = [...grid.children].filter(el => el !== owner && !el.hasAttribute('aria-hidden'));
+                          return siblings.some(el => { const s = el.getBoundingClientRect(); return [...range.getClientRects()].some(r => Math.min(r.right,s.right)-Math.max(r.left,s.left)>3 && Math.min(r.bottom,s.bottom)-Math.max(r.top,s.top)>3); }) ? [heading.textContent] : [];
+                        })""")
+                        assert not overlaps, (engine,width,name,suffix,"heading overlaps adjacent content",overlaps)
+                        if engine == "chromium" and width in (320,1280):
+                            spacing = page.add_style_tag(content="* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; } p { margin-bottom: 2em !important; }")
+                            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (name,suffix,"text spacing overflow")
+                            spacing.evaluate("(el) => el.remove()")
                         assert page.locator("img").evaluate_all("(imgs) => imgs.every(i => !i.complete || i.naturalWidth > 0)"), (name,"broken image")
                         assert not errors, errors
                         assert not external, external
@@ -78,6 +99,15 @@ try:
             page.locator(".half.code").click()
             assert page.url.endswith("/code.html")
             motion.close()
+            # Enlarged default text, including the reported English experience page.
+            enlarged = browser.new_context(viewport={"width":1280,"height":800}, reduced_motion="reduce")
+            page = enlarged.new_page()
+            for suffix in ("","-en"):
+                for name in PAGES:
+                    page.goto(base+name+suffix+".html")
+                    page.add_style_tag(content="html { font-size: 200% !important; }")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (engine,name,suffix,"enlarged text overflow")
+            enlarged.close()
             browser.close()
         for violation in violations:
             print("A11Y", violation, flush=True)
