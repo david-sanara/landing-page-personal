@@ -67,6 +67,20 @@ try:
                             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (name,suffix,"text spacing overflow")
                             spacing.evaluate("(el) => el.remove()")
                         assert page.locator("img").evaluate_all("(imgs) => imgs.every(i => !i.complete || i.naturalWidth > 0)"), (name,"broken image")
+                        if name == "comics":
+                            cards = page.locator(".comic-card")
+                            assert cards.count() == 20
+                            assert page.locator(".comic-heroes .comic-card").count() == 9
+                            assert page.locator(".comic-villains .comic-card").count() == 8
+                            assert page.locator(".comic-mysteries .comic-card").count() == 3
+                            first = cards.first
+                            first.locator("summary").focus()
+                            page.keyboard.press("Enter")
+                            assert first.get_attribute("open") is not None
+                            assert first.locator("p").is_visible()
+                            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+                            page.keyboard.press("Enter")
+                            assert first.get_attribute("open") is None
                         if name == "projects":
                             page.locator(".project-photo img").evaluate_all("(imgs) => imgs.forEach(i => i.loading='eager')")
                             page.wait_for_function("[...document.querySelectorAll('.project-photo img')].every(i => i.complete && i.naturalWidth > 0)")
