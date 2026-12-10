@@ -11,8 +11,8 @@ class CandidateTests(unittest.TestCase):
     @unittest.skipUnless(OUT.is_dir(), "build review candidate first")
     def test_candidate(self):
         names = {str(p.relative_to(OUT)) for p in OUT.rglob("*") if p.is_file()}
-        self.assertEqual(len(names), 40)
-        self.assertTrue({"img/human-code-portrait.webp", "img/zarot-preview.webp", "img/appxmen-preview.webp", "img/travel-postcards.webp"} <= names)
+        self.assertEqual(len(names), 46)
+        self.assertTrue({"img/human-code-portrait.webp", "img/zarot-preview.webp", "img/appxmen-preview.webp", "img/travel-postcards.webp", "img/music-art.webp", "img/games-pixel.webp", "img/games-fantasy.webp", "img/comics-art.webp", "img/cinema-art.webp", "img/books-art.webp"} <= names)
         self.assertFalse(any("prototype" in n or n.startswith(("tests/", "docs/")) for n in names))
         for p in OUT.glob("*.html"):
             data = p.read_text(encoding="utf-8")

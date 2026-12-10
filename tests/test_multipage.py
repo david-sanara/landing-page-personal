@@ -57,7 +57,7 @@ class MultipageTests(unittest.TestCase):
             self.assertNotIn(kind, (b"EXIF", b"XMP "))
             offset += 8 + size + size % 2
     def test_project_screenshots(self):
-        for name in ("zarot-preview.webp", "appxmen-preview.webp", "travel-postcards.webp"):
+        for name in ("zarot-preview.webp", "appxmen-preview.webp", "travel-postcards.webp", "music-art.webp", "games-pixel.webp", "games-fantasy.webp", "comics-art.webp", "cinema-art.webp", "books-art.webp"):
             with self.subTest(asset=name):
                 data = (ROOT / "../img" / name).read_bytes()
                 self.assertEqual(data[:4], b"RIFF")
