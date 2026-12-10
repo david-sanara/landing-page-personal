@@ -1,0 +1,41 @@
+from pathlib import Path
+from html.parser import HTMLParser
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1] / "preview-v2"
+class Document(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids, self.links, self.headings, self.assets = [], [], [], []
+        self.lang = None
+        self.feed(path.read_text(encoding="utf-8"))
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "html": self.lang = a.get("lang")
+        if "id" in a: self.ids.append(a["id"])
+        if tag == "a": self.links.append(a.get("href", ""))
+        if tag == "h1": self.headings.append(tag)
+        if tag == "link" and a.get("rel") == "stylesheet": self.assets.append(a.get("href", ""))
+
+class MultipageTests(unittest.TestCase):
+    def test_documents(self):
+        for suffix, lang in (("", "es"), ("-en", "en")):
+            for name in ("index", "human", "code", "projects", "contact"):
+                with self.subTest(page=name+suffix):
+                    path = ROOT / (name+suffix+".html")
+                    p = Document(path)
+                    self.assertEqual(p.lang, lang)
+                    self.assertEqual(len(p.headings), 1)
+                    self.assertEqual(len(set(p.ids)), len(p.ids))
+                    self.assertIn("main", p.ids)
+                    for link in p.links:
+                        if link.startswith("#"): self.assertIn(link[1:], p.ids)
+                        elif not link.startswith("https://"): self.assertTrue((ROOT/link).is_file(), link)
+                    for asset in p.assets: self.assertTrue((ROOT/asset).is_file())
+                    self.assertNotRegex(path.read_text(encoding="utf-8"), r"(?i)mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}")
+    def test_styles(self):
+        css = (ROOT/"style.css").read_text()
+        self.assertIn("prefers-reduced-motion", css)
+        for asset in re.findall(r"url\(['\"]?([^)'\"]+)", css):
+            self.assertTrue((ROOT/asset).is_file())
