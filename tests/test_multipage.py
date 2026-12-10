@@ -32,13 +32,16 @@ class MultipageTests(unittest.TestCase):
                     for link in p.links:
                         if link.startswith("#"): self.assertIn(link[1:], p.ids)
                         elif not link.startswith("https://"): self.assertTrue((ROOT/link).is_file(), link)
-                    for asset in p.assets: if asset == "../img/human-code-portrait.webp" and not (ROOT/asset).is_file():
-                # Transitional fallback while the approved binary asset awaits upload.
-                continue
-            self.assertTrue((ROOT/asset).is_file())
+                    for asset in p.assets:
+                        self.assertTrue((ROOT/asset).is_file(), asset)
                     self.assertNotRegex(path.read_text(encoding="utf-8"), r"(?i)mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}")
     def test_styles(self):
         css = (ROOT/"style.css").read_text()
         self.assertIn("prefers-reduced-motion", css)
         for asset in re.findall(r"url\(['\"]?([^)'\"]+)", css):
-            self.assertTrue((ROOT/asset).is_file())
+            self.assertTrue((ROOT/asset).is_file(), asset)
+        portrait = ROOT / "../img/human-code-portrait.webp"
+        data = portrait.read_bytes()
+        self.assertEqual(data[:4], b"RIFF")
+        self.assertEqual(data[8:12], b"WEBP")
+        self.assertLess(len(data), 250_000)
