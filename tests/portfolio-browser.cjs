@@ -64,7 +64,15 @@ const assert = require('node:assert/strict');
             assert.ok(await desktopNav.isVisible(),'desktop nav visible');
             assert.ok(!(await menu.isVisible()),'mobile menu hidden');
           }
+          assert.equal(await page.locator('header').evaluate(el=>getComputedStyle(el).position),'sticky','persistent navigation');
           if (/^human(-en)?\.html$/.test(file)) {
+            const scrollable = await page.evaluate(()=>document.documentElement.scrollHeight-window.innerHeight);
+            if (scrollable > 100) {
+              await page.evaluate(()=>window.scrollTo(0, Math.min(300, document.documentElement.scrollHeight-window.innerHeight)));
+              await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+              assert.ok(await page.locator('header').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<=2),'header stays visible while scrolling');
+              await page.evaluate(()=>window.scrollTo(0,0));
+            }
             assert.equal(await page.locator('#about > .museum .gallery-entry').count(),6,'all six archive exhibits in dedicated gallery');
             assert.equal(await page.locator('#about .gallery-arrow').count(),0,'decorative gallery arrows removed');
             assert.equal(await page.locator('#about .gallery-entry[href]').count(),6,'six real gallery links retained');
@@ -156,9 +164,17 @@ const assert = require('node:assert/strict');
             await page.keyboard.press('Enter');
             assert.ok(await module.evaluate(el => el.open), 'keyboard expands technology module');
           }
-          if (file.startsWith('index') && touch && (width===390 || width===844)) {
+          if (file.startsWith('index') && touch) {
+            const suffix = file.includes('-en')?'-en':'';
+            if (await page.evaluate(()=>matchMedia('(hover:none),(pointer:coarse)').matches)) {
+              assert.ok(await page.locator('.half.human span').isVisible(),'touch personal label visible');
+              assert.ok(await page.locator('.half.code span').isVisible(),'touch professional label visible');
+            }
             await page.locator('.half.human').tap();
-            await page.waitForURL('**/human'+(file.includes('-en')?'-en':'')+'.html');
+            await page.waitForURL('**/human'+suffix+'.html');
+            await page.goto('http://127.0.0.1:8000/'+file);
+            await page.locator('.half.code').tap();
+            await page.waitForURL('**/code'+suffix+'.html');
           }
           checked++;
         } catch (e) { errors.push(width + 'x' + height + ' / ' + file + ': ' + e.message); }

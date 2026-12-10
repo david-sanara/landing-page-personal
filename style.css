@@ -796,3 +796,31 @@ img{max-inline-size:100%;block-size:auto}
  .artwork-books:hover .signature-books{transform:translateY(7px)}
  .artwork-travel:hover .signature-travel i{background:#284a60}
 }
+
+/* Persistent navigation: keep the header in the normal flow and above content. */
+html{scroll-padding-top:104px}
+body>header{position:sticky;top:0;z-index:20;flex:none;background:inherit}
+.skip{position:fixed;z-index:30}
+@media(max-width:900px){
+ html{scroll-padding-top:76px}
+ body>header{position:sticky;top:0}
+ header .mobile-links{max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior-y:contain}
+}
+@media(max-height:500px){
+ html{scroll-padding-top:76px}
+ body>header{padding-block:8px}
+}
+/* Coarse pointers get visible labels and immediate press feedback; links still
+   navigate on a single tap. Do not rely on simulated/persistent hover. */
+@media(hover:none),(pointer:coarse){
+ .page-index .half span{display:block;bottom:15%;left:10%;right:10%;padding:6px 3px;font-size:clamp(.65rem,1.3vw,.85rem);line-height:1.35;background:#102038f2;color:#fff;border:1px solid #fff9;border-radius:4px;pointer-events:none;overflow-wrap:anywhere}
+ .page-index .half:is(:active,:focus-visible){filter:brightness(1.13)!important}
+ .page-index .split:has(.human:active) .code,.page-index .split:has(.code:active) .human{filter:saturate(.6) brightness(.77)!important}
+ .page-index .half:is(:active,:focus-visible)::after{display:block;opacity:1;animation:none!important}
+ .page-index .human:is(:active,:focus-visible)::after{background:radial-gradient(ellipse at 30% 45%,#ffc58666,transparent 70%)}
+ .page-index .code:is(:active,:focus-visible)::after{background:linear-gradient(180deg,transparent 22%,#9eeaff55 50%,transparent 78%);background-size:100% 100%}
+ .page-index .half:is(:active,:focus-visible) span{background:#fff;color:#17233a}
+}
+@media(forced-colors:active){
+ body>header{background:Canvas;border-bottom:1px solid CanvasText}
+}
