@@ -1,4 +1,4 @@
-# David Sanara — Human & Code
+# David Sánchez (David Sanara) — Human & Code
 
 [Portfolio en español](https://david-sanara.github.io/landing-page-personal/) · [English portfolio](https://david-sanara.github.io/landing-page-personal/index-en.html)
 
