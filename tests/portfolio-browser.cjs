@@ -25,7 +25,10 @@ const assert = require('node:assert/strict');
             const imgs = [...document.images];
             imgs.forEach(i => {i.loading = 'eager'});
             await Promise.all(imgs.map(i => i.decode().catch(() => {})));
+            await document.fonts.ready;
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
             return { width: document.documentElement.scrollWidth,
+              overflow: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1 && getComputedStyle(e).position !== 'absolute').slice(0,8).map(e => ({tag:e.tagName,cls:typeof e.className === 'string'?e.className:'svg',right:Math.round(e.getBoundingClientRect().right)})),
               h1: document.querySelectorAll('h1').length,
               main: document.querySelectorAll('main').length,
               nav: [...document.querySelectorAll('header nav a')].map(a=>a.getAttribute('href')),
@@ -33,7 +36,7 @@ const assert = require('node:assert/strict');
               links: [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href'))
             };
           });
-          assert.ok(result.width <= width + 1, 'horizontal overflow: ' + result.width);
+          assert.ok(result.width <= width + 1, 'horizontal overflow: ' + result.width + ' ' + JSON.stringify(result.overflow));
           assert.equal(result.h1, 1, 'one main heading');
           assert.equal(result.main, 1, 'one main landmark');
           assert.ok(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'), 'CSP exists');
@@ -42,10 +45,20 @@ const assert = require('node:assert/strict');
           assert.deepEqual(result.broken, [], 'broken images');
           assert.deepEqual([...thirdParty], [], 'unexpected external requests');
           if (width === 320 || width === 1440) {
+            // Exercise the CSP with a harmless inline script; it must not execute.
+            const blocked = await page.evaluate(() => {
+              const probe = document.createElement('script');
+              probe.textContent = 'window.__portfolioCspProbe = true';
+              document.head.append(probe);
+              probe.remove();
+              return window.__portfolioCspProbe !== true;
+            });
+            assert.ok(blocked, 'CSP blocks inline script');
             // Evaluate the test library through the browser automation channel, without disabling CSP.
             await page.evaluate(axeSource);
             const audit = await page.evaluate(async () => window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
-            assert.deepEqual(audit.violations.map(v=>({id:v.id, nodes:v.nodes.map(n=>n.target)})), [], 'automated WCAG findings');
+            const violations = audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}));
+            assert.equal(violations.length, 0, 'automated WCAG findings: '+JSON.stringify(violations));
           }
           for (const href of result.links) {
             if (/^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(href)) continue;
