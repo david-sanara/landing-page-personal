@@ -490,3 +490,42 @@ img{max-inline-size:100%;block-size:auto}
  .page-index .portrait:has(.human:is(:hover,:focus-visible)) .split{box-shadow:0 14px 36px #80592f40}
  .page-index .portrait:has(.code:is(:hover,:focus-visible)) .split{box-shadow:0 14px 36px #24518a40}
 }
+
+/* v2.4 — exhibition layout: biography and archive share the same canvas. */
+.page-human:not(.page-exhibit) #about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);column-gap:clamp(24px,4vw,60px);row-gap:24px;align-items:start}
+.page-human:not(.page-exhibit) #about>div:first-child{grid-column:1;grid-row:1}
+.page-human:not(.page-exhibit) #about .human-story{grid-column:1;grid-row:2;display:block;max-width:65ch;font-size:clamp(1rem,1.2vw,1.1rem)}
+.page-human:not(.page-exhibit) #about .human-story .quote{margin-block:1.5rem 0}
+.page-human:not(.page-exhibit) #about>.museum{grid-column:2;grid-row:1/span 2;margin:0;min-width:0}
+.page-human:not(.page-exhibit) #about h1{font-size:clamp(2.4rem,4.6vw,5rem);max-width:12ch}
+.page-human:not(.page-exhibit) #about .archive-gallery{margin-top:20px;gap:clamp(10px,1.5vw,20px)}
+.page-human:not(.page-exhibit) #about .gallery-entry{padding-bottom:12px}
+.page-human:not(.page-exhibit) #about .gallery-label strong{font-size:clamp(1.05rem,1.5vw,1.45rem);line-height:1.2}
+.page-human:not(.page-exhibit) #about .gallery-label>span:last-child{font-size:.875rem;line-height:1.5}
+.page-projects:not(.page-case) #projects{display:block}
+.page-projects:not(.page-case) #projects>div:first-child{display:flex;align-items:baseline;gap:12px 30px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
+.page-projects:not(.page-case) #projects h1{font-size:clamp(2.5rem,5vw,5rem);max-width:none}
+.page-projects:not(.page-case) .project-gallery{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:stretch}
+.page-projects:not(.page-case) .project-gallery .project{grid-row:auto;grid-column:auto;align-self:stretch;display:flex;flex-direction:column;min-width:0;gap:10px;padding:clamp(14px,2vw,24px)}
+.page-projects:not(.page-case) .project-gallery .project h2{margin:0;line-height:1.1}
+.page-projects:not(.page-case) .project-gallery .project p{margin:0}
+.page-projects:not(.page-case) .project-gallery .project .tech{margin-top:auto;padding-top:12px}
+.page-projects:not(.page-case) .project-gallery .project a{align-self:flex-start;display:inline-flex;align-items:center;margin:0;min-height:44px}
+.page-projects:not(.page-case) .project-gallery .project-photo,.portfolio-art{aspect-ratio:4/3;margin:0 0 8px;min-width:0}
+.page-projects:not(.page-case) .project-gallery .zarot-art{background:#242730}
+.page-projects:not(.page-case) .project-gallery .app-art{background:#dce5ed}
+.portfolio-art{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:8px;overflow:hidden;padding:clamp(10px,1vw,20px);background:#17233a;color:#f8f6f1;isolation:isolate}
+.portfolio-mark{display:grid;min-width:0;align-content:center;line-height:.95;letter-spacing:-.06em;font-weight:800;font-size:clamp(1rem,2.1vw,2.3rem)}
+.portfolio-mark i{font-family:Georgia,serif;color:#d9bd99;font-weight:400;font-size:1.6em}
+.portfolio-mark small{font:600 .65rem/1.5 monospace;letter-spacing:.1em;margin-top:12px}
+.portfolio-art img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain;min-width:0}
+@media(min-width:1200px){.page-human:not(.page-exhibit) #about .archive-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.page-human:not(.page-exhibit) #about{grid-template-columns:minmax(0,1fr)}.page-human:not(.page-exhibit) #about>div:first-child,.page-human:not(.page-exhibit) #about .human-story,.page-human:not(.page-exhibit) #about>.museum{grid-column:1;grid-row:auto}.page-human:not(.page-exhibit) #about h1{max-width:18ch}.page-projects:not(.page-case) .project-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.page-projects:not(.page-case) .project-gallery .project-zarot{grid-column:1/-1}.page-projects:not(.page-case) .project-gallery .zarot-art{aspect-ratio:16/7}.portfolio-mark{font-size:clamp(1.2rem,4vw,2.8rem)}}
+@media(max-width:600px){.page-projects:not(.page-case) .project-gallery{grid-template-columns:minmax(0,1fr)}.page-projects:not(.page-case) .project-gallery .project-zarot{grid-column:auto}.page-projects:not(.page-case) .project-gallery .zarot-art{aspect-ratio:1440/802}.page-projects:not(.page-case) #projects>div:first-child{display:block}.portfolio-mark{font-size:clamp(1.25rem,6vw,2.7rem)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.portfolio-art img{transition:transform .35s ease}.project-portfolio:is(:hover,:focus-within) .portfolio-art img{transform:translateY(-3px)}}
+@media(forced-colors:active){.portfolio-art{border:2px solid CanvasText}.portfolio-mark i{color:CanvasText}}
+
+/* Travel: avoid filter/compositor interaction on the full postcard mosaic. */
+.chapter-media .travel-postcards{filter:none;isolation:auto}
+.chapter-media .travel-postcards::before{display:none}
+.chapter-media .travel-postcards img{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;opacity:1;visibility:visible;box-shadow:0 6px 16px #17233a18}
