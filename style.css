@@ -473,3 +473,20 @@ img{max-inline-size:100%;block-size:auto}
  @supports(view-transition-name:none){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}}
 }
 @media(forced-colors:active){.chapter-nav a[aria-current=page]{border-bottom:2px solid CanvasText}.chapter-nav a span{color:CanvasText}.page-index .portrait-orbit::before{display:none}.page-projects .project{box-shadow:none}}
+
+/* v2.3 — prioritize the first paint on the home page.
+   Keep the portrait's hover/focus interactions, but never animate the entire
+   first viewport or force large blurred shadows on low-power touch devices. */
+.page-index main{animation:none}
+.page-index .stage-grid{transition:none}
+.page-index .split{box-shadow:0 12px 32px #17233a24}
+@media (hover:none), (max-width:760px){
+ .page-index .split,.page-index .split:has(.human:hover),.page-index .split:has(.code:hover){box-shadow:0 8px 20px #17233a20}
+ .page-index .portrait-orbit{transition:none}
+ .page-index .stage-grid{background:radial-gradient(ellipse at 82% 48%,#c2d5e54d,transparent 58%)}
+ .page-index .half{transition:none}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .page-index .portrait:has(.human:is(:hover,:focus-visible)) .split{box-shadow:0 14px 36px #80592f40}
+ .page-index .portrait:has(.code:is(:hover,:focus-visible)) .split{box-shadow:0 14px 36px #24518a40}
+}
