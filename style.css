@@ -627,3 +627,6 @@ img{max-inline-size:100%;block-size:auto}
 }
 @media(max-width:520px){.page-code .timeline{grid-template-columns:minmax(0,1fr)}.career-stage summary{min-height:64px}.career-learning{padding:14px}}
 @media(forced-colors:active){.career-toggle{border-color:CanvasText}.career-toggle::before,.career-toggle::after{background:CanvasText}.page-human:not(.page-exhibit) #about .gallery-art::before{display:none}}
+
+/* Credentials: local, lightweight badge; training names remain readable without images. */
+.career-learning .credential-badge{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px}.credential-badge img{width:64px;height:64px;object-fit:contain}.career-stage .career-detail p+ p{margin-top:10px}
