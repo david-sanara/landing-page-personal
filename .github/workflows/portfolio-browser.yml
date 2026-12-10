@@ -27,9 +27,18 @@ jobs:
       - name: Test local site
         env:
           BROWSER: ${{ matrix.browser }}
+          SCREENSHOT_DIR: ${{ runner.temp }}/portfolio-screenshots
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/portfolio-http.log 2>&1 &
           NODE_PATH="$RUNNER_TEMP/portfolio-tests/node_modules" node tests/portfolio-browser.cjs
+      - name: Save visual review screenshots
+        if: matrix.browser == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-visual-review
+          path: ${{ runner.temp }}/portfolio-screenshots
+          retention-days: 7
+          if-no-files-found: error
   quality:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -48,6 +57,20 @@ jobs:
             fi
           done
           echo "Note: GitHub Pages response headers and document meta policies are separate."
+      - name: Check crawl controls independently of Lighthouse CSP
+        run: |
+          set -eu
+          for url in 'https://david-sanara.github.io/robots.txt' 'https://david-sanara.github.io/landing-page-personal/sitemap.xml'; do
+            echo "CRAWL_URL $url"
+            status=$(curl --proto '=https' --tlsv1.2 -sSL --max-time 30 -o "$RUNNER_TEMP/crawl-response.txt" -w '%{http_code}' "$url")
+            echo "CRAWL_STATUS $status"
+            if [ "$status" = 200 ]; then
+              case "$url" in
+                */robots.txt) head -c 8192 "$RUNNER_TEMP/crawl-response.txt"; echo ;;
+                */sitemap.xml) python3 -c 'import sys,xml.etree.ElementTree as ET; root=ET.parse(sys.argv[1]).getroot(); print("SITEMAP_URLS",len(root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url")))' "$RUNNER_TEMP/crawl-response.txt" ;;
+              esac
+            fi
+          done
       - name: Install Lighthouse for test environment only
         run: npm install --prefix "$RUNNER_TEMP/portfolio-lighthouse" --ignore-scripts --no-audit --no-fund lighthouse@13.7.0
       - name: Measure local preview on mobile and desktop

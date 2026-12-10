@@ -46,6 +46,14 @@ const assert = require('node:assert/strict');
           assert.ok(result.nav.includes(file.endsWith('-en.html') ? 'technologies-en.html' : 'technologies.html'), 'AI navigation');
           assert.deepEqual(result.broken, [], 'broken images');
           assert.deepEqual([...thirdParty], [], 'unexpected external requests');
+          if (/^human(-en)?\.html$/.test(file)) {
+            assert.equal(await page.locator('#about > .museum .gallery-entry').count(),6,'all six archive exhibits in dedicated gallery');
+            assert.equal(await page.locator('#about > .human-story').count(),1,'biography preserved');
+          }
+          if (/^projects(-en)?\.html$/.test(file)) {
+            assert.equal(await page.locator('.project-gallery > article').count(),3,'three project cards');
+            assert.equal(await page.locator('.portfolio-art img').count(),1,'portfolio artwork');
+          }
           if (width === 320) {
             const metadata = await page.evaluate(() => {
               const content = (name, attr='name') => document.querySelector('meta['+attr+'="'+name+'"]')?.content;
@@ -121,6 +129,22 @@ const assert = require('node:assert/strict');
       console.log('Motion-enabled portrait interaction passed.');
     } catch(e) {errors.push('motion-enabled portrait: '+e.message);}
     await context.close();
+    if (engine === 'chromium' && process.env.SCREENSHOT_DIR && errors.length === 0) {
+      const out = process.env.SCREENSHOT_DIR;
+      fs.mkdirSync(out,{recursive:true});
+      const galleryPages = ['index','human','code','technologies','projects','contact','music','games','comics','cinema','books','travel','zarot','appxmen','human-code'];
+      for (const [label,width,height] of [['desktop',1440,900],['mobile',390,844]]) {
+        const c = await browser.newContext({viewport:{width,height},reducedMotion:'reduce',hasTouch:label==='mobile',deviceScaleFactor:1});
+        const p = await c.newPage();
+        for (const stem of galleryPages) {
+          await p.goto('http://127.0.0.1:8000/'+stem+'.html',{waitUntil:'load'});
+          await p.evaluate(async()=>{for(const img of document.images)img.loading='eager';await Promise.all([...document.images].map(img=>img.decode().catch(()=>{})));await document.fonts.ready;});
+          await p.screenshot({path:path.join(out,label+'-'+stem+'.png'),fullPage:true,animations:'disabled'});
+        }
+        await c.close();
+      }
+      console.log('VISUAL_REVIEW 30 screenshots generated for manual inspection.');
+    }
   } finally { await browser.close(); }
   console.log(checked + ' responsive page checks passed; ' + errors.length + ' failed.');
   if (errors.length) {console.error(errors.join('\n')); process.exitCode = 1;}
