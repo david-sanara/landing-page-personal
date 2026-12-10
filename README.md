@@ -1,9 +1,16 @@
 # David Sanara — Human & Code
 
-Bilingual personal and professional portfolio: [live site](https://david-sanara.github.io/landing-page-personal/).
+[Portfolio en español](https://david-sanara.github.io/landing-page-personal/) · [English portfolio](https://david-sanara.github.io/landing-page-personal/index-en.html)
 
-Static HTML and CSS, progressive native browser interactions, no runtime dependencies. The website contains personal interests, a technical profile, and selected projects. The published branch contains the site files; ongoing source development and automated checks live on `feature/portfolio-v2`.
+A bilingual personal and professional portfolio built with static HTML and CSS and native browser interactions. No runtime JavaScript, framework, third-party tracking or external runtime dependencies.
 
-Accessibility target: WCAG 2.2 AA, with automated testing and manual validation still necessary. [Accessibility information](https://david-sanara.github.io/landing-page-personal/accessibility.html).
+## Development
+
+- Production is deployed from `main` via GitHub Pages; changes are validated in short-lived branches before merging.
+- Start a local preview with `python3 -m http.server 8000`.
+- GitHub Actions runs Playwright tests in Chromium, Firefox and WebKit across seven viewport/touch configurations, checks navigation and reduced motion, verifies CSP, and runs axe-core accessibility audits.
+- Lighthouse measures selected pages on mobile and desktop. Local-preview SEO results may differ from the actual public URL; the workflow reports both.
+- The accessibility target is WCAG 2.2 AA, not a claim of certified conformance. Manual review with assistive technology and physical devices remains necessary. [Accessibility information](https://david-sanara.github.io/landing-page-personal/accessibility.html).
+- GitHub Pages supplies HTTPS and HSTS; the site uses document-level CSP and referrer policy. Custom HTTP-only security headers are not under this static site's control.
 
 The original classroom version is preserved in `archive/portfolio-original`. No source code from private projects is included.

@@ -60,6 +60,12 @@ jobs:
               args=()
               if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
               "$RUNNER_TEMP/portfolio-lighthouse/node_modules/.bin/lighthouse" "http://127.0.0.1:8000/${page}.html" --quiet --chrome-flags="--headless --no-sandbox" "${args[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="$report"
-              node -e 'const r=require(process.argv[1]); const s=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score===null?null:Math.round(v.score*100)])); const a=r.audits; console.log("LIGHTHOUSE",process.argv[2],process.argv[3],JSON.stringify({scores:s,lcp:a["largest-contentful-paint"]?.displayValue,cls:a["cumulative-layout-shift"]?.displayValue,tbt:a["total-blocking-time"]?.displayValue,bytes:a["total-byte-weight"]?.numericValue,failedAccessibility:Object.entries(a).filter(([k,v])=>v.score!==null&&v.score<1&&r.categories.accessibility.auditRefs.some(x=>x.id===k)).map(([k])=>k)})); if(r.runtimeError) process.exit(1);' "$report" "$mode" "$page"
+              node -e 'const r=require(process.argv[1]); const s=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score===null?null:Math.round(v.score*100)])); const a=r.audits; console.log("LIGHTHOUSE",process.argv[2],process.argv[3],JSON.stringify({scores:s,lcp:a["largest-contentful-paint"]?.displayValue,cls:a["cumulative-layout-shift"]?.displayValue,tbt:a["total-blocking-time"]?.displayValue,bytes:a["total-byte-weight"]?.numericValue,failedAccessibility:Object.entries(a).filter(([k,v])=>v.score!==null&&v.score<1&&r.categories.accessibility.auditRefs.some(x=>x.id===k)).map(([k])=>k),failedSeo:Object.entries(a).filter(([k,v])=>v.score!==null&&v.score<1&&r.categories.seo.auditRefs.some(x=>x.id===k)).map(([k,v])=>({id:k,displayValue:v.displayValue,explanation:v.explanation,items:v.details?.items?.slice(0,4)}))})); if(r.runtimeError) process.exit(1);' "$report" "$mode" "$page"
             done
           done
+      - name: Compare SEO on the actual deployed origin
+        run: |
+          set -eu
+          report="$RUNNER_TEMP/lh-public-seo.json"
+          "$RUNNER_TEMP/portfolio-lighthouse/node_modules/.bin/lighthouse" 'https://david-sanara.github.io/landing-page-personal/' --quiet --chrome-flags="--headless --no-sandbox" --only-categories=seo --output=json --output-path="$report"
+          node -e 'const r=require(process.argv[1]); console.log("PUBLIC_SEO",JSON.stringify({score:Math.round(r.categories.seo.score*100),failed:r.categories.seo.auditRefs.map(x=>r.audits[x.id]).filter(a=>a.score!==null&&a.score<1).map(a=>({id:a.id,explanation:a.explanation,displayValue:a.displayValue,items:a.details?.items?.slice(0,4)}))})); if(r.runtimeError) process.exit(1);' "$report"
