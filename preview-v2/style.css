@@ -162,3 +162,6 @@ nav a[aria-current="location"]{text-decoration:underline;text-decoration-thickne
  .page-index .portrait-orbit{transform:none!important}
  .page-index .split{box-shadow:0 20px 70px #17233a24}
 }
+
+/* A keyboard focus remains visible even on a touchscreen or a hybrid device. */
+@media (hover:none) and (prefers-reduced-motion:no-preference){.page-index .half:focus-visible::after{display:block;opacity:1}.page-index .code:focus-visible::after{animation:portrait-scan 1.4s ease both}}

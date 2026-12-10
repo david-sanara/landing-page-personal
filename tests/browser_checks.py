@@ -97,10 +97,20 @@ try:
             motion = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
             page = motion.new_page()
             page.goto(base+"index.html")
-            page.locator(".half.code").hover()
-            assert page.locator(".half.code").evaluate("(e) => getComputedStyle(e, '::after').animationName") == "portrait-scan"
-            page.locator(".half.code").click()
-            assert page.url.endswith("/code.html")
+            if page.evaluate("matchMedia('(hover: hover)').matches"):
+                page.locator(".half.code").hover()
+                assert page.locator(".half.code").evaluate("(e) => getComputedStyle(e, '::after').animationName") == "portrait-scan", engine
+            # Keyboard users must have a visible focus indicator, regardless of pointer capabilities.
+            page.reload()
+            for _ in range(24):
+                page.keyboard.press("Tab")
+                if page.locator(".half.code").evaluate("(e) => e === document.activeElement"):
+                    break
+            assert page.locator(".half.code").evaluate("(e) => e === document.activeElement && e.matches(':focus-visible')"), engine
+            assert page.locator(".half.code").evaluate("(e) => getComputedStyle(e).outlineStyle !== 'none'"), engine
+            page.keyboard.press("Enter")
+            page.wait_for_url("**/code.html", timeout=8000)
+            print(f"PASS {engine} motion-capability and keyboard navigation", flush=True)
             motion.close()
             # Enlarged default text, including the reported English experience page.
             enlarged = browser.new_context(viewport={"width":1280,"height":800}, reduced_motion="reduce")

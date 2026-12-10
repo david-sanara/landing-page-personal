@@ -35,6 +35,8 @@ jobs:
           if-no-files-found: error
       - name: Build isolated release candidate
         run: python3 scripts/build_candidate.py
+      - name: Check packaged candidate
+        run: python3 -m unittest discover -s tests -p test_candidate.py -v
       - name: Upload review candidate
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
