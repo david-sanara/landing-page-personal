@@ -46,6 +46,24 @@ const assert = require('node:assert/strict');
           assert.ok(result.nav.includes(file.endsWith('-en.html') ? 'technologies-en.html' : 'technologies.html'), 'AI navigation');
           assert.deepEqual(result.broken, [], 'broken images');
           assert.deepEqual([...thirdParty], [], 'unexpected external requests');
+          const menu = page.locator('header .mobile-menu');
+          const desktopNav = page.locator('header .desktop-nav');
+          if(width <= 900){
+            assert.ok(await menu.isVisible(),'compact menu visible');
+            assert.ok(!(await desktopNav.isVisible()),'desktop nav hidden');
+            assert.ok(!(await menu.evaluate(el=>el.open)),'mobile menu initially collapsed');
+            const height = await page.locator('header').evaluate(el=>el.getBoundingClientRect().height);
+            assert.ok(height <= 82,'compact header: '+height);
+            await menu.locator('summary').focus();
+            await page.keyboard.press('Enter');
+            assert.ok(await menu.evaluate(el=>el.open),'keyboard opens mobile menu');
+            assert.equal(await menu.locator('nav a').count(),7,'all navigation options remain available');
+            await page.keyboard.press('Enter');
+            assert.ok(!(await menu.evaluate(el=>el.open)),'keyboard closes mobile menu');
+          }else{
+            assert.ok(await desktopNav.isVisible(),'desktop nav visible');
+            assert.ok(!(await menu.isVisible()),'mobile menu hidden');
+          }
           if (/^human(-en)?\.html$/.test(file)) {
             assert.equal(await page.locator('#about > .museum .gallery-entry').count(),6,'all six archive exhibits in dedicated gallery');
             assert.equal(await page.locator('#about > .human-story').count(),1,'biography preserved');
