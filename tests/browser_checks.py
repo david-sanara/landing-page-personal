@@ -71,7 +71,7 @@ try:
                             assert page.locator(".comic-universe, .comic-card").count() == 0
                             assert page.locator('a[href*="share.marvel.com"]').count() == 0
                         if name == "travel":
-                            assert page.locator(".travel-grid li").count() == 10
+                            assert page.locator(".travel-grid").count() == 0
                             assert page.locator(".travel-archive").is_visible()
                             img = page.locator(".travel-postcards img")
                             img.evaluate("(i) => i.loading='eager'")
