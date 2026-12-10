@@ -220,3 +220,16 @@ nav a[aria-current="location"]{text-decoration:underline;text-decoration-thickne
 @media(max-width:480px){.comic-card summary{grid-template-columns:46px minmax(0,1fr) 20px;gap:8px}}
 @media(prefers-reduced-motion:reduce){.comic-card[open] .comic-plus{transform:none}}
 @media(forced-colors:active){.comic-card,.comic-symbol{border-color:CanvasText;box-shadow:none}.comic-symbol{color:CanvasText}}
+
+/* Comic archive hotfix: explicit icon sizes and cache-versioned stylesheet. */
+.comic-universe{min-width:0;margin:clamp(28px,6vw,80px) 0}
+.comic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:start}
+.comic-card{min-width:0;max-width:100%;border:2px solid #17233a;background:#fffaf0;box-shadow:3px 3px 0 #17233a}
+.comic-card summary{display:grid;grid-template-columns:56px minmax(0,1fr) 22px;gap:12px;padding:12px;align-items:center;min-height:84px;list-style:none;cursor:pointer}
+.comic-card summary::marker{content:""}
+.comic-card summary::-webkit-details-marker{display:none}
+.comic-card .comic-symbol{display:grid;place-items:center;width:56px;height:56px;min-width:0;min-height:0;overflow:hidden;box-sizing:border-box}
+.comic-card .comic-symbol svg{display:block;width:32px;height:32px;max-width:100%;max-height:100%}
+.comic-card-label{display:grid;min-width:0;overflow-wrap:anywhere;gap:4px}
+.comic-card p{margin:0;padding:14px;line-height:1.55;overflow-wrap:anywhere}
+@media(max-width:640px){.comic-grid{grid-template-columns:minmax(0,1fr)}.comic-card summary{grid-template-columns:48px minmax(0,1fr) 20px;gap:8px}.comic-card .comic-symbol{width:48px;height:48px}.comic-card .comic-symbol svg{width:28px;height:28px}}
