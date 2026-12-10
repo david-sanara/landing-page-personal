@@ -34,7 +34,6 @@ jobs:
         run: |
           mkdir -p preview2/preview-v2 preview2/img
           cp preview-v2/*.html preview-v2/style.css preview2/preview-v2/
-          cp img/boton1humano.png img/boton2tech.png preview2/img/
           cp img/human-code-portrait.webp preview2/img/
           printf '%s\n' 'Open preview-v2/index.html. For full cross-document transitions, serve this folder via localhost. Development preview only.' > preview2/README.txt
       - name: Upload multipage preview
@@ -42,6 +41,16 @@ jobs:
         with:
           name: human-code-preview-v03
           path: preview2/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Build isolated release candidate
+        run: python3 scripts/build_candidate.py
+      - name: Upload review candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: human-code-release-candidate-review
+          path: candidate-site/
+          include-hidden-files: true
           retention-days: 7
           if-no-files-found: error
   browser:
