@@ -5,7 +5,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 
 (async () => {
-  const pages = fs.readdirSync('.').filter(p => p.endsWith('.html') && !['cv.html','contacto.html','proyectos.html','sobremi.html'].includes(p));
+  const pages = fs.readdirSync('.').filter(p => p.endsWith('.html') && !['cv.html','contacto.html','proyectos.html','sobremi.html','404.html'].includes(p));
   const engine = process.env.BROWSER || 'chromium';
   const browser = await ({chromium,webkit,firefox}[engine]).launch({ headless: true });
   const errors = [];
@@ -66,6 +66,8 @@ const assert = require('node:assert/strict');
           }
           if (/^human(-en)?\.html$/.test(file)) {
             assert.equal(await page.locator('#about > .museum .gallery-entry').count(),6,'all six archive exhibits in dedicated gallery');
+            assert.equal(await page.locator('#about .gallery-arrow').count(),0,'decorative gallery arrows removed');
+            assert.equal(await page.locator('#about .gallery-entry[href]').count(),6,'six real gallery links retained');
             assert.equal(await page.locator('#about > .human-story').count(),1,'biography preserved');
           }
           if (/^projects(-en)?\.html$/.test(file)) {
@@ -93,6 +95,15 @@ const assert = require('node:assert/strict');
           if (/^(music|games|comics|cinema|books|travel)(-en)?\.html$/.test(file)) {
             assert.equal(await page.locator('.chapter-nav a').count(),6,'all six chapters reachable');
             assert.equal(await page.locator('.chapter-nav [aria-current="page"]').getAttribute('href'),file,'chapter identifies current page');
+            assert.equal(await page.locator('.exhibit-artwork img').count(),1,'one main artwork per chapter');
+            assert.equal(await page.locator('.chapter-signature[aria-hidden="true"]').count(),1,'decorative signature hidden from AT');
+            assert.ok(await page.locator('.exhibit-artwork img').evaluate(el=>el.complete && el.naturalWidth>0),'main artwork loaded');
+            assert.equal(await page.locator('.exhibit-artwork img').evaluate(el=>getComputedStyle(el).animationName),'none','no image animation with reduced motion');
+            if (/^games(-en)?\.html$/.test(file)) {
+              assert.equal(await page.locator('.game-history').count(),0,'old hardware chronology removed');
+              assert.equal(await page.locator('.genre-grid li').count(),4,'four favourite genres');
+              assert.equal(await page.locator('.game-creator a').count(),1,'creator project link');
+            }
           }
           if (width === 320 || width === 1440) {
             // Exercise the CSP with a harmless inline script; it must not execute.
@@ -123,6 +134,9 @@ const assert = require('node:assert/strict');
           if (/^code(-en)?\.html$/.test(file)) {
             const stages = page.locator('.career-stage');
             assert.equal(await stages.count(),4,'four career stages');
+            assert.match(await stages.first().locator('summary').innerText(),/VASS/,'current software role comes first');
+            assert.match(await stages.last().locator('summary').innerText(),/UOC/,'tourism comes last');
+            assert.deepEqual(await page.locator('.career-num').allTextContents(),['01','02','03','04'],'career display order');
             assert.equal(await page.locator('.career-learning li').count(),2,'additional training entries');
             for (const stage of await stages.all()) {
               await stage.locator('summary').focus();
@@ -134,6 +148,9 @@ const assert = require('node:assert/strict');
             }
           }
           if (file.startsWith('technologies')) {
+            assert.equal(await page.locator('.tech-module').count(),9,'nine technology areas');
+            assert.equal(await page.locator('.lab-core').count(),0,'no duplicate portrait');
+            assert.match(await page.locator('.tech-module').first().innerText(),/Java/,'backend first');
             const module = page.locator('.skill-module').first();
             await module.locator('summary').focus();
             await page.keyboard.press('Enter');
@@ -170,6 +187,30 @@ const assert = require('node:assert/strict');
       assert.equal(await card.locator('.gallery-art').evaluate(el=>getComputedStyle(el,'::after').display),'none','old shine removed');
       await card.focus();
       assert.ok(await card.evaluate(el=>el.matches(':focus')),'archive card keyboard focusable');
+      const signatures = [
+        ['music','.signature-music i:nth-child(2)','backgroundColor',null],
+        ['games','.signature-games i:nth-child(2)','backgroundColor',null],
+        ['comics','.signature-comics','transform',null],
+        ['cinema','.artwork-cinema','boxShadow','::after'],
+        ['books','.signature-books','transform',null],
+        ['travel','.signature-travel i:first-child','backgroundColor',null]
+      ];
+      for (const [stem,selector,property,pseudo] of signatures) {
+        await page.goto('http://127.0.0.1:8000/'+stem+'.html');
+        await page.mouse.move(0,0);
+        const art = page.locator('.exhibit-artwork');
+        const target = page.locator(selector);
+        await art.scrollIntoViewIfNeeded();
+        await page.mouse.move(0,0);
+        await page.waitForTimeout(850);
+        const read = () => target.evaluate((el,args)=>getComputedStyle(el,args[1])[args[0]],[property,pseudo]);
+        const before = await read();
+        await art.hover();
+        assert.ok(await art.evaluate(el=>el.matches(':hover')),'artwork receives hover: '+stem);
+        for (let attempt=0;attempt<20 && await read()===before;attempt++) await page.waitForTimeout(100);
+        assert.notEqual(await read(),before,'distinct hover treatment: '+stem);
+      }
+      console.log('Six themed chapter hover treatments passed.');
     } catch(e) {errors.push('motion-enabled portrait: '+e.message);}
     await context.close();
     if (engine === 'chromium' && process.env.SCREENSHOT_DIR && errors.length === 0) {
@@ -192,6 +233,14 @@ const assert = require('node:assert/strict');
       }
       console.log('VISUAL_REVIEW 30 screenshots generated for manual inspection.');
     }
+    const errorPage = await browser.newPage({viewport:{width:320,height:720}});
+    try {
+      await errorPage.goto('http://127.0.0.1:8000/404.html');
+      assert.equal(await errorPage.locator('h1').count(),1,'error page heading');
+      assert.equal(await errorPage.locator('a[href="/"]').count(),1,'error page home link');
+      assert.ok(await errorPage.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'error page reflows');
+    } catch (e) { errors.push('404 template: '+e.message); }
+    await errorPage.close();
   } finally { await browser.close(); }
   console.log(checked + ' responsive page checks passed; ' + errors.length + ' failed.');
   if (errors.length) {console.error(errors.join('\n')); process.exitCode = 1;}

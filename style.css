@@ -630,3 +630,169 @@ img{max-inline-size:100%;block-size:auto}
 
 /* Credentials: local, lightweight badge; training names remain readable without images. */
 .career-learning .credential-badge{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px}.credential-badge img{width:64px;height:64px;object-fit:contain}.career-stage .career-detail p+ p{margin-top:10px}
+
+/* v2.7: crop out the baked-in neon ring while preserving the original face
+   and the exact boundary between the two independent interactive links. */
+.page-index .human{background-size:234.833659% 120%;background-position:14.833091% center}
+.page-index .code{background-size:245.398773% 120%;background-position:86.244726% center}
+.page-index .split{border:1px solid #17233a24}
+
+/* v2.7 — clear link affordance without decorative arrow badges. */
+.page-human:not(.page-exhibit) #about .gallery-label{padding-inline:4px}
+.page-human:not(.page-exhibit) #about .gallery-label strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.page-human:not(.page-exhibit) #about .gallery-entry{cursor:pointer}
+.page-human:not(.page-exhibit) #about .gallery-entry:focus-visible{outline:3px solid #24518a;outline-offset:4px}
+@media(forced-colors:active){.page-human:not(.page-exhibit) #about .gallery-entry:focus-visible{outline-color:Highlight}}
+
+/* v2.7 — six distinct editorial art treatments. All ornament is aria-hidden.
+   Images and text remain visible without motion, hover, or JS. */
+.page-exhibit .chapter-media .personal-art::before,.page-exhibit .chapter-media .travel-postcards::before{display:none}
+.page-exhibit .chapter-media .art-games{grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px}
+.page-exhibit .chapter-media .art-games .exhibit-artwork{width:100%;max-width:540px}
+.page-exhibit .chapter-media .art-games figcaption{width:100%;max-width:540px}
+.page-exhibit .exhibit-artwork{position:relative;display:block;width:100%;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
+.page-exhibit .exhibit-artwork img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;transform:none;filter:none}
+.page-exhibit .chapter-media .exhibit-artwork:hover img{transform:none;filter:none}
+.chapter-signature{display:block;pointer-events:none}
+.artwork-music{background:#17233a;padding:6px;border:1px solid #17233a}
+.signature-music{display:flex;align-items:center;justify-content:center;gap:clamp(3px,1vw,8px);height:34px;background:#17233a}
+.signature-music i{height:var(--bar,12px);width:clamp(4px,.9vw,10px);background:#dcc0a0;transform-origin:center;border-radius:1px}
+.signature-music i:nth-child(3n){--bar:24px;background:#b4c7df}
+.signature-music i:nth-child(3n + 1){--bar:7px}
+.signature-music i:nth-child(4n){--bar:18px}
+.artwork-games{padding:10px;background:#1a293e;border:1px solid #1a293e}
+.signature-games{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding-top:8px}
+.signature-games i{height:5px;background:#7692ad}
+.signature-games i:nth-child(2n){background:#d9bd99}
+.signature-games i:nth-child(3n){background:#aabed2}
+.artwork-comics{padding:10px;background:#fff9ed;border:2px solid #342e29}
+.artwork-comics img{border:2px solid #342e29!important}
+.signature-comics{position:absolute;width:18%;height:17%;right:0;bottom:0;background:radial-gradient(circle,#493426 1.2px,transparent 1.4px) 0 0/7px 7px;clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.85}
+.artwork-cinema{padding:14px 0;background:#111720;border:1px solid #697482}
+.signature-cinema{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 12px,#ded4c5 12px 20px,transparent 20px 30px) top/100% 7px no-repeat,repeating-linear-gradient(90deg,transparent 0 12px,#ded4c5 12px 20px,transparent 20px 30px) bottom/100% 7px no-repeat}
+.artwork-cinema::after{content:"";position:absolute;inset:14px 0;box-shadow:inset 0 0 22px 4px #11172075;pointer-events:none}
+.artwork-books{padding:9px 13px 15px 9px;background:#fff9ec;border:1px solid #8a7358;box-shadow:inset -4px 0 #e7dcc6,inset 0 -4px #cdbfa9,inset -8px 0 #f6ecd9,inset 0 -8px #f6ecd9}
+.signature-books{position:absolute;top:0;right:9%;height:16%;width:7%;min-width:15px;max-width:32px;background:#785634;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.artwork-travel{padding:9px;background:#f8f6f1;border:1px solid #8799a6}
+.artwork-travel img{box-shadow:none!important}
+.signature-travel{display:flex;justify-content:space-between;align-items:center;height:26px;margin:3px 6% 0;position:relative}
+.signature-travel::before{content:"";position:absolute;inset:50% 0 auto;border-top:1px dashed #47677f}
+.signature-travel i{width:8px;height:8px;border:1px solid #284a60;background:#f8f6f1;z-index:1;transform:rotate(45deg)}
+.signature-travel i:nth-child(4){background:#284a60}
+.game-favourites h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.15;margin:0 0 16px}
+.genre-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.genre-grid li{min-width:0;background:#fff;border-top:3px solid #284a60;padding:clamp(12px,2vw,20px);color:#17233a}
+.genre-grid svg{width:30px;height:30px;color:#284a60;margin-bottom:12px}
+.genre-grid h3{font-size:1.05rem;margin:0 0 6px;line-height:1.3}
+.genre-grid p{font-size:.875rem;line-height:1.5;margin:0}
+.game-creator{margin-top:20px;padding:18px 20px;border-left:3px solid #284a60;background:#e3e9ec;color:#17233a}
+.game-creator h3{font-size:1.2rem;margin:0 0 8px}
+.game-creator p{max-width:75ch;line-height:1.6;margin:0 0 10px}
+.game-creator a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:900px){.genre-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.genre-grid{gap:8px}.genre-grid li{padding:12px}.genre-grid h3{font-size:1rem}.game-creator{padding:14px}}
+@media(max-width:320px){.genre-grid{grid-template-columns:minmax(0,1fr)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .page-exhibit .chapter-media .exhibit-artwork img{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s ease}
+ .artwork-music .signature-music i{transition:transform .28s ease}
+ .artwork-music:hover .signature-music i:nth-child(2n){transform:scaleY(1.35)}
+ .artwork-music:hover .signature-music i:nth-child(2n + 1){transform:scaleY(.65)}
+ .artwork-games .signature-games i{transition:background .3s ease}
+ .artwork-games:hover .signature-games i:nth-child(2n){background:#f8f6f1}
+ .page-exhibit .chapter-media .artwork-games:hover img{transform:scale(1.025)}
+ .signature-comics{transition:transform .35s ease}
+ .artwork-comics:hover .signature-comics{transform:scale(1.25);transform-origin:bottom right}
+ .page-exhibit .chapter-media .artwork-comics:hover img{transform:scale(1.018)}
+ .artwork-cinema::after{transition:box-shadow .45s ease}
+ .artwork-cinema:hover::after{box-shadow:inset 0 0 38px 9px #111720a0}
+ .signature-books{transition:transform .35s ease}
+ .artwork-books:hover .signature-books{transform:translateY(7px)}
+ .signature-travel i{transition:background .3s ease}
+ .artwork-travel:hover .signature-travel i{background:#284a60}
+}
+@media(prefers-reduced-motion:reduce){.page-exhibit .chapter-media,.page-exhibit .exhibit-artwork img,.chapter-signature,.chapter-signature i,.exhibit-artwork::after{animation:none!important;transition:none!important;transform:none}}
+@media(forced-colors:active){.chapter-signature,.artwork-cinema::after{display:none}.page-exhibit .exhibit-artwork,.genre-grid li,.game-creator{border:1px solid CanvasText}}
+
+/* Short, non-looping chapter entrances; only decorative accents move. */
+.artwork-travel{isolation:auto}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .signature-music i{animation:signature-meter .5s ease-out}
+ .signature-music i:nth-child(3n){animation-delay:.06s}
+ .signature-music i:nth-child(4n){animation-delay:.12s}
+ .signature-games i{animation:signature-pixel .4s steps(3,end)}
+ .signature-games i:nth-child(even){animation-delay:.1s}
+ .signature-comics{animation:signature-print .5s ease-out;transform-origin:bottom right}
+ .signature-cinema{animation:signature-film .55s ease-out}
+ .signature-books{animation:signature-bookmark .5s ease-out}
+ .signature-travel i{animation:signature-route .4s ease-out}
+ .signature-travel i:nth-child(2){animation-delay:.07s}
+ .signature-travel i:nth-child(3){animation-delay:.14s}
+ .signature-travel i:nth-child(4){animation-delay:.21s}
+}
+@keyframes signature-meter{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@keyframes signature-pixel{from{opacity:.35}to{opacity:1}}
+@keyframes signature-print{from{transform:scale(.7)}to{transform:scale(1)}}
+@keyframes signature-film{from{opacity:.45}to{opacity:1}}
+@keyframes signature-bookmark{from{transform:translateY(-8px)}to{transform:translateY(0)}}
+@keyframes signature-route{from{transform:rotate(45deg) scale(.5)}to{transform:rotate(45deg) scale(1)}}
+
+/* Music: use a distinct colour and height change, independent of entrance transforms. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .artwork-music .signature-music i{transition:height .25s ease,background-color .25s ease;animation:none}
+ .artwork-music:hover .signature-music i:nth-child(2n){height:29px;background-color:#f8f6f1;transform:none}
+ .artwork-music:hover .signature-music i:nth-child(2n + 1){height:6px;transform:none}
+}
+
+/* Technology catalogue: no decorative portrait, no external scripts. */
+.page-technologies .tech-overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(16px,3vw,32px);background:#17233a;color:#fff;margin:20px 0 26px;border-top:3px solid #799bc9}
+.tech-overview h2{color:#fff;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.15;margin:0 0 10px}
+.tech-overview .index{color:#b4d7ff}
+.tech-overview p{line-height:1.65;margin-bottom:0}
+.tech-flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(8px,20px) minmax(0,1fr) minmax(8px,20px) minmax(0,1fr);align-items:center;gap:5px;min-width:0}
+.tech-flow-node{min-width:0;display:grid;gap:6px;padding:12px 4px;border:1px solid #8da7c3;background:#203550;text-align:center}
+.tech-flow-node span,.tech-flow-node small{color:#d7e5f4;font: .7rem/1.3 monospace;overflow-wrap:anywhere}
+.tech-flow-node strong{color:#fff;font:700 clamp(.95rem,2vw,1.4rem)/1.2 monospace}
+.tech-flow i{height:1px;background:#a7c7e9;position:relative}
+.tech-flow i::after{content:"";position:absolute;right:0;top:-2px;border-left:5px solid #a7c7e9;border-block:3px solid transparent}
+.tech-flow-status{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;font:.7rem/1.3 monospace;color:#d7e5f4;padding-top:10px;text-align:center}
+.tech-flow-status span{width:7px;height:7px;background:#a7c7e9;border-radius:50%;flex:none}
+.tech-section-heading h2{font-size:clamp(1.4rem,2.7vw,2.1rem);margin:0 0 8px}
+.tech-section-heading p{max-width:76ch;line-height:1.6;margin:0 0 18px}
+.page-technologies .lab-modules.tech-modules{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px;align-items:start}
+.page-technologies .tech-module{border:1px solid #a8b7c8;border-top:3px solid #24518a;padding:0 14px;min-width:0;background:#fff}
+.page-technologies .tech-module summary{grid-template-columns:28px minmax(0,1fr) 20px;align-items:start;gap:10px;min-height:110px;padding:16px 0;cursor:pointer}
+.tech-module-title strong{display:block;font-size:1rem;line-height:1.3}
+.page-technologies .tech-module summary small{font-size:.82rem;line-height:1.55;color:#33465b;overflow-wrap:anywhere}
+.module-icon{width:25px;height:25px;color:#24518a;max-width:100%}
+.page-technologies .tech-module .module-plus{display:block;line-height:1.1;transform:none;font-size:1.2rem;text-align:center}
+.page-technologies .tech-module[open] .module-plus{transform:rotate(45deg)}
+.page-technologies .tech-module summary:focus-visible{outline:3px solid #24518a;outline-offset:3px}
+.page-technologies .tech-module-detail{padding:10px 0 16px}
+.page-technologies .tech-module-detail p{padding:0;margin:0 0 10px;font-size:.88rem;line-height:1.55}
+.page-technologies .tech-module-detail .tech-context{font-weight:700;color:#17477f;font-size:.77rem}
+.tech-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.tech-tags li{background:#e8eef5;color:#17233a;border:1px solid #b6c4d2;padding:4px 7px;font-size:.76rem;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:980px){.page-technologies .lab-modules.tech-modules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.page-technologies .tech-overview{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:580px){.page-technologies .lab-modules.tech-modules{grid-template-columns:minmax(0,1fr)}.page-technologies .tech-module summary{min-height:80px}}
+@media(prefers-reduced-motion:no-preference){
+ .tech-flow i::after{animation:tech-data-packet .65s ease-out 1}
+ .tech-flow i:nth-of-type(2)::after{animation-delay:.15s}
+ .tech-flow-node{transition:border-color .25s,background .25s}
+ .tech-overview:hover .tech-flow-node{border-color:#e4ecf7;background:#294361}
+ .tech-module .module-icon{transition:transform .2s}
+ .tech-module:is(:hover,:focus-within) .module-icon{transform:translateY(-2px)}
+}
+@keyframes tech-data-packet{from{transform:translateX(-8px);opacity:.5}to{transform:translateX(0);opacity:1}}
+@media(forced-colors:active){.tech-flow-node,.tech-tags li,.page-technologies .tech-module{border:1px solid CanvasText}.page-technologies .tech-module summary:focus-visible{outline-color:Highlight}}
+/* Pointer-driven decorative treatments also work when a desktop browser reports hover:none in automation.
+   All animations remain short and are disabled for reduced motion. */
+@media(prefers-reduced-motion:no-preference){
+ .artwork-music:hover .signature-music i:nth-child(2n){height:29px;background-color:#f8f6f1;transform:none;animation:none}
+ .artwork-music:hover .signature-music i:nth-child(2n + 1){height:6px;transform:none;animation:none}
+ .artwork-games:hover .signature-games i:nth-child(2n){background:#f8f6f1}
+ .artwork-comics:hover .signature-comics{transform:scale(1.25);transform-origin:bottom right}
+ .artwork-cinema:hover::after{box-shadow:inset 0 0 38px 9px #111720a0}
+ .artwork-books:hover .signature-books{transform:translateY(7px)}
+ .artwork-travel:hover .signature-travel i{background:#284a60}
+}
