@@ -184,6 +184,28 @@ const assert = require('node:assert/strict');
       assert.equal(await card.locator('.gallery-art').evaluate(el=>getComputedStyle(el,'::after').display),'none','old shine removed');
       await card.focus();
       assert.ok(await card.evaluate(el=>el.matches(':focus')),'archive card keyboard focusable');
+      const signatures = [
+        ['music','.signature-music i:nth-child(2)','transform',null],
+        ['games','.signature-games i:nth-child(2)','backgroundColor',null],
+        ['comics','.signature-comics','transform',null],
+        ['cinema','.artwork-cinema','boxShadow','::after'],
+        ['books','.signature-books','transform',null],
+        ['travel','.signature-travel i:first-child','backgroundColor',null]
+      ];
+      for (const [stem,selector,property,pseudo] of signatures) {
+        await page.goto('http://127.0.0.1:8000/'+stem+'.html');
+        await page.mouse.move(0,0);
+        const art = page.locator('.exhibit-artwork');
+        const target = page.locator(selector);
+        await art.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(800);
+        const read = () => target.evaluate((el,args)=>getComputedStyle(el,args[1])[args[0]],[property,pseudo]);
+        const before = await read();
+        await art.hover();
+        await page.waitForTimeout(550);
+        assert.notEqual(await read(),before,'distinct hover treatment: '+stem);
+      }
+      console.log('Six themed chapter hover treatments passed.');
     } catch(e) {errors.push('motion-enabled portrait: '+e.message);}
     await context.close();
     if (engine === 'chromium' && process.env.SCREENSHOT_DIR && errors.length === 0) {

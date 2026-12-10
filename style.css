@@ -712,3 +712,26 @@ img{max-inline-size:100%;block-size:auto}
 }
 @media(prefers-reduced-motion:reduce){.page-exhibit .chapter-media,.page-exhibit .exhibit-artwork img,.chapter-signature,.chapter-signature i,.exhibit-artwork::after{animation:none!important;transition:none!important;transform:none}}
 @media(forced-colors:active){.chapter-signature,.artwork-cinema::after{display:none}.page-exhibit .exhibit-artwork,.genre-grid li,.game-creator{border:1px solid CanvasText}}
+
+/* Short, non-looping chapter entrances; only decorative accents move. */
+.artwork-travel{isolation:auto}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .signature-music i{animation:signature-meter .5s ease-out}
+ .signature-music i:nth-child(3n){animation-delay:.06s}
+ .signature-music i:nth-child(4n){animation-delay:.12s}
+ .signature-games i{animation:signature-pixel .4s steps(3,end)}
+ .signature-games i:nth-child(even){animation-delay:.1s}
+ .signature-comics{animation:signature-print .5s ease-out;transform-origin:bottom right}
+ .signature-cinema{animation:signature-film .55s ease-out}
+ .signature-books{animation:signature-bookmark .5s ease-out}
+ .signature-travel i{animation:signature-route .4s ease-out}
+ .signature-travel i:nth-child(2){animation-delay:.07s}
+ .signature-travel i:nth-child(3){animation-delay:.14s}
+ .signature-travel i:nth-child(4){animation-delay:.21s}
+}
+@keyframes signature-meter{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@keyframes signature-pixel{from{opacity:.35}to{opacity:1}}
+@keyframes signature-print{from{transform:scale(.7)}to{transform:scale(1)}}
+@keyframes signature-film{from{opacity:.45}to{opacity:1}}
+@keyframes signature-bookmark{from{transform:translateY(-8px)}to{transform:translateY(0)}}
+@keyframes signature-route{from{transform:rotate(45deg) scale(.5)}to{transform:rotate(45deg) scale(1)}}
