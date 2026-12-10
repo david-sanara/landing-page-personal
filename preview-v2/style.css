@@ -17,3 +17,24 @@
 .page-index .code:is(:hover,:focus-visible):after{animation:portrait-scan 1.4s ease both}
 @keyframes portrait-scan{from{background-position:0 100%}to{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.page-index .code:is(:hover,:focus-visible):after{animation:none!important}}
+
+/* Home: luminous editorial stage with restrained interactive depth. */
+.page-index{background:#f8f7f3}
+.hero-stage{position:relative;isolation:isolate}
+.stage-grid{position:absolute;inset:0 -2%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 82% 48%,#b5d7f875,transparent 52%),radial-gradient(ellipse at 20% 65%,#f0d7b859,transparent 55%)}
+.portrait{position:relative;isolation:isolate}
+.portrait-orbit{position:absolute;inset:-4% -4% 12%;border:1px solid #41679e45;border-radius:50%;z-index:-1;pointer-events:none;transform:rotate(-18deg) scaleX(1.05);transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.portrait:has(.human:is(:hover,:focus-visible)) .portrait-orbit{transform:rotate(-26deg) scaleX(1.1);border-color:#a26832}
+.portrait:has(.code:is(:hover,:focus-visible)) .portrait-orbit{transform:rotate(12deg) scaleX(1.1);border-color:#2459ba}
+.page-index .intro h1{font-size:clamp(3rem,7.2vw,7.4rem)}
+.page-index .split{transition:box-shadow .45s}
+.page-index .split:has(.human:is(:hover,:focus-visible)){box-shadow:0 24px 70px #b17c3c4a}
+.page-index .split:has(.code:is(:hover,:focus-visible)){box-shadow:0 24px 70px #2459ba45}
+.page-index .doorways a{transition:background .2s,color .2s,transform .2s}
+.page-index .doorways a:hover{transform:translateY(-3px)}
+.page-index .doorways a:first-child{border-color:#8b542e;color:#784423}
+.page-index .doorways a:first-child:hover{background:#784423;color:white}
+.page-index .doorways a:last-child{border-color:#2459ba;color:#2459ba}
+.page-index .doorways a:last-child:hover{background:#2459ba;color:white}
+@media(max-width:780px){.portrait-orbit{inset:-2% -2% 10%}.stage-grid{inset:0}.hero-stage{gap:36px}}
+@media(prefers-reduced-motion:reduce){.portrait-orbit,.portrait:has(.half:is(:hover,:focus-visible)) .portrait-orbit,.page-index .doorways a:hover{transform:none}}
