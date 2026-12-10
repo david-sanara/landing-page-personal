@@ -46,6 +46,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Validate Firebase preview staging
+        run: |
+          python3 scripts/prepare-hosting.py
+          python3 -c 'import json,pathlib; p=pathlib.Path("dist-hosting"); c=json.load(open("firebase.json"))["hosting"]; assert c["site"]=="david-sanara"; assert c["public"]==p.name; assert len([x for x in p.rglob("*") if x.is_file()])==51; assert not (p/"README.md").exists(); assert not (p/"firebase.json").exists(); assert not (p/"tests").exists()'
       - name: Inspect production HTTPS and security headers
         run: |
           set -eu

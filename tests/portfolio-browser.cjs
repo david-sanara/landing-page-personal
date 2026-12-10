@@ -5,7 +5,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 
 (async () => {
-  const pages = fs.readdirSync('.').filter(p => p.endsWith('.html') && !['cv.html','contacto.html','proyectos.html','sobremi.html'].includes(p));
+  const pages = fs.readdirSync('.').filter(p => p.endsWith('.html') && !['cv.html','contacto.html','proyectos.html','sobremi.html','404.html'].includes(p));
   const engine = process.env.BROWSER || 'chromium';
   const browser = await ({chromium,webkit,firefox}[engine]).launch({ headless: true });
   const errors = [];
@@ -192,6 +192,14 @@ const assert = require('node:assert/strict');
       }
       console.log('VISUAL_REVIEW 30 screenshots generated for manual inspection.');
     }
+    const errorPage = await browser.newPage({viewport:{width:320,height:720}});
+    try {
+      await errorPage.goto('http://127.0.0.1:8000/404.html');
+      assert.equal(await errorPage.locator('h1').count(),1,'error page heading');
+      assert.equal(await errorPage.locator('a[href="/"]').count(),1,'error page home link');
+      assert.ok(await errorPage.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'error page reflows');
+    } catch (e) { errors.push('404 template: '+e.message); }
+    await errorPage.close();
   } finally { await browser.close(); }
   console.log(checked + ' responsive page checks passed; ' + errors.length + ' failed.');
   if (errors.length) {console.error(errors.join('\n')); process.exitCode = 1;}
