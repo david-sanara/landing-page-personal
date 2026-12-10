@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "preview-v2"
 OUT = ROOT / "candidate-site"
 SLUGS = ("index", "human", "code", "projects", "contact", "music", "games",
-         "comics", "cinema", "books", "zarot", "appxmen", "human-code")
+         "comics", "cinema", "books", "zarot", "appxmen", "human-code", "accessibility")
 PAGES = {slug + suffix + ".html" for slug in SLUGS for suffix in ("", "-en")}
 ALIASES = {"sobremi.html":"human.html", "cv.html":"code.html", "proyectos.html":"projects.html", "contacto.html":"contact.html"}
 if OUT.exists():

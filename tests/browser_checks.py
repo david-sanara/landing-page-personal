@@ -13,7 +13,7 @@ AXE = Path(os.environ["AXE_PATH"]) if "AXE_PATH" in os.environ else None
 violations = []
 VIEWPORTS = ((1920,1080),(1644,928),(1440,900),(1280,800),(1024,768),(1000,800),(1001,800),(834,1194),(768,1024),(844,390),(430,932),(390,844),(360,800),(320,700))
 PAGES = ("index", "human", "code", "projects", "contact", "music", "games",
-         "comics", "cinema", "books", "zarot", "appxmen", "human-code")
+         "comics", "cinema", "books", "zarot", "appxmen", "human-code", "accessibility")
 
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_): pass
@@ -89,7 +89,7 @@ try:
                 page.locator(".skill-module summary").first.click()
                 assert page.locator(".skill-module").first.get_attribute("open") is not None
                 context.close()
-                print(f"PASS {engine} {width}x{height}: 26 pages + navigation", flush=True)
+                print(f"PASS {engine} {width}x{height}: 28 pages + navigation", flush=True)
             # Exercise the actual motion-enabled path separately from reduced-motion checks.
             motion = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
             page = motion.new_page()
