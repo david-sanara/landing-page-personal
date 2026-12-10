@@ -178,3 +178,17 @@ nav a[aria-current="location"]{text-decoration:underline;text-decoration-thickne
 .case-screenshot.screenshot-appxmen img{width:min(100%,320px)}
 .case-screenshot figcaption{display:block;font-size:.85rem;line-height:1.55;margin-top:12px;text-align:center;overflow-wrap:anywhere}
 @media(max-width:480px){.page-projects:not(.page-case) .project-app .project-photo{aspect-ratio:4/3}}
+
+/* Align the interaction boundary with the seam in the actual portrait (about 51.1%). */
+.page-index .split{grid-template-columns:51.1% 48.9%}
+.page-index .half{min-width:0;min-height:0;overflow:hidden}
+.page-index .human{background-size:195.694716% 100%;background-position:left center}
+.page-index .code{background-size:204.498978% 100%;background-position:right center}
+.page-index .half::after{clip-path:inset(0)}
+/* Give both screenshots a definite painting box. The bitmap is never stretched or cropped. */
+.page-projects .project-photo{position:relative;display:block;padding:0;min-width:0;min-height:0}
+.page-projects:not(.page-case) .project-zarot .project-photo{aspect-ratio:1440/802}
+.page-projects:not(.page-case) .project-app .project-photo{aspect-ratio:4/3}
+.page-projects .project-photo img,.page-projects .project-app .project-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;box-sizing:border-box}
+.page-projects .project-app .project-photo img{padding:12px}
+.case-screenshot img{object-fit:contain;height:auto}
