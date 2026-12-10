@@ -3,11 +3,14 @@ on:
   push:
     branches: [main, 'redesign/**']
   pull_request:
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
       fail-fast: false
@@ -18,7 +21,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install test-only browser libraries
-        run: npm install --prefix "$RUNNER_TEMP/portfolio-tests" --no-audit --no-fund playwright@1.51.1 @axe-core/playwright@4.10.2
+        run: npm install --prefix "$RUNNER_TEMP/portfolio-tests" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
       - name: Install browser
         run: '"$RUNNER_TEMP/portfolio-tests/node_modules/.bin/playwright" install --with-deps ${{ matrix.browser }}'
       - name: Test local site
