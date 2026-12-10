@@ -29,6 +29,10 @@ The owner reported a successful VoiceOver check on Mac following the Safari test
 
 The owner also reported successful actual browser zoom checks at both 200% and 400% on 10 December 2026, following the Mac Chrome test instructions. At each zoom level, all six checklist items were satisfactory: no clipped text, accessible menu, working career disclosures, working technology modules, no horizontal scrolling needed to read, and images not obscuring content. No issues were reported. Exact browser version and initial viewport dimensions were not supplied; this is evidence for the tested pages and conditions, not full-site WCAG conformance.
 
+The owner reported eight successful contrast and colour-vision accessibility checks on Mac, following the normal and increased-contrast review instructions: foreground/background text distinction, current navigation identified without colour alone, links distinguishable from ordinary text, identifiable disclosures, distinct portrait facets, effects not interfering with reading, comprehensible technology icons/colours, and comfortable use with increased contrast. No issues were reported. The report covers the tested conditions and is not an exhaustive colour-vision simulation or formal contrast compliance audit.
+
+Mobile screen reader checks (iPhone/iPad VoiceOver and Android TalkBack) are deferred because the devices are not currently available. They remain open; no pass is claimed.
+
 ## Remaining manual acceptance checks
 
 Record date, browser/device, language, exact page, steps, expected/observed result, and pass/fail for each check.
@@ -41,7 +45,7 @@ Record date, browser/device, language, exact page, steps, expected/observed resu
 | Further browser zoom 200% coverage across remaining pages/languages | Text and controls remain readable, complete and usable. Check navigation, project descriptions, contact links and open disclosures. |
 | Confirm browser zoom 400% with recorded 1280 CSS px initial viewport (approx. 320 CSS px reflow), remaining pages/languages | Content remains usable without scrolling in two directions, except content genuinely requiring two-dimensional layout. |
 | Text spacing | Line height 1.5, paragraph spacing 2em, letter spacing .12em and word spacing .16em do not remove or conceal content. |
-| High contrast / increased contrast and reduced motion | Controls and current navigation remain distinguishable without color alone; no necessary action relies on animation. |
+| Further contrast coverage and real-device reduced motion | Controls and current navigation remain distinguishable without color alone; no necessary action relies on animation. |
 | Touch portrait, iPad both orientations | Tap each half once; correct page opens, no distracting flash or position jump. Rotate with menu closed and open. |
 | Small viewport and landscape | Header and expanded menu do not prevent reaching content. |
 | Spanish/English | Navigation, page language, labels, and accessible names are correct in both versions. |
