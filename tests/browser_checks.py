@@ -67,6 +67,22 @@ try:
                             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (name,suffix,"text spacing overflow")
                             spacing.evaluate("(el) => el.remove()")
                         assert page.locator("img").evaluate_all("(imgs) => imgs.every(i => !i.complete || i.naturalWidth > 0)"), (name,"broken image")
+                        if name == "projects":
+                            page.locator(".project-photo img").evaluate_all("(imgs) => imgs.forEach(i => i.loading='eager')")
+                            page.wait_for_function("[...document.querySelectorAll('.project-photo img')].every(i => i.complete && i.naturalWidth > 0)")
+                            assert page.locator(".project-photo img").evaluate_all("""imgs => imgs.length === 2 && imgs.every(i => {
+                                const p = i.parentElement.getBoundingClientRect(), r = i.getBoundingClientRect();
+                                const s = getComputedStyle(i);
+                                return s.objectFit === 'contain' && s.objectPosition === '50% 50%' &&
+                                    Math.abs(p.width-r.width)<=3 && Math.abs(p.height-r.height)<=3 &&
+                                    i.naturalWidth === Number(i.getAttribute('width')) && i.naturalHeight === Number(i.getAttribute('height'));
+                            })"""), (engine,width,suffix,"project screenshot framing")
+                        if name == "index":
+                            assert page.locator(".split").evaluate("""e => {
+                                const r=e.getBoundingClientRect(), a=e.querySelector('.human').getBoundingClientRect(), b=e.querySelector('.code').getBoundingClientRect();
+                                return Math.abs(a.width/r.width-.511)<.002 && Math.abs(a.right-b.left)<1 &&
+                                       getComputedStyle(e.querySelector('.code')).overflow === 'hidden';
+                            }"""), (engine,width,suffix,"portrait seam")
                         assert not errors, errors
                         assert not external, external
                         if AXE and engine == "chromium" and width in (1440,390):
