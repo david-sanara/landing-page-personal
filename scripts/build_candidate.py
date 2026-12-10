@@ -32,7 +32,7 @@ class LocalPaths(HTMLParser):
         for key, value in attrs:
             if key not in ("href", "src") or not value or value.startswith(("#", "https://")):
                 continue
-            assert (OUT / value).is_file(), value
+            assert (OUT / value.split('?', 1)[0]).is_file(), value
 for p in OUT.glob("*.html"):
     LocalPaths().feed(p.read_text(encoding="utf-8"))
 for path in re.findall(r"url\(['\"]?([^)'\"]+)", (OUT / "style.css").read_text(encoding="utf-8")):

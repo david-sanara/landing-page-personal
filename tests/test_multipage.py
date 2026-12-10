@@ -36,7 +36,7 @@ class MultipageTests(unittest.TestCase):
                         if link.startswith("#"): self.assertIn(link[1:], p.ids)
                         elif not link.startswith("https://"): self.assertTrue((ROOT/link).is_file(), link)
                     for asset in p.assets:
-                        self.assertTrue((ROOT/asset).is_file(), asset)
+                        self.assertTrue((ROOT/asset.split('?', 1)[0]).is_file(), asset)
                     self.assertNotRegex(path.read_text(encoding="utf-8"), r"(?i)mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}")
     def test_styles(self):
         css = (ROOT/"style.css").read_text()

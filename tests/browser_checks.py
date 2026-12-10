@@ -73,6 +73,10 @@ try:
                             assert page.locator(".comic-heroes .comic-card").count() == 9
                             assert page.locator(".comic-villains .comic-card").count() == 8
                             assert page.locator(".comic-mysteries .comic-card").count() == 3
+                            assert page.locator(".comic-grid").evaluate_all("(els) => els.every(e => getComputedStyle(e).display === 'grid')")
+                            assert page.locator(".comic-symbol svg").evaluate_all("(els) => els.length === 20 && els.every(e => {const r=e.getBoundingClientRect();return r.width >= 24 && r.width <= 40 && r.height >= 24 && r.height <= 40;})"), (engine,width,suffix,"oversized comic icon")
+                            assert page.locator(".comic-card summary").evaluate_all("(els) => els.every(e => getComputedStyle(e).display === 'grid')")
+                            assert page.locator('a[href*="share.marvel.com"]').count() == 0
                             first = cards.first
                             first.locator("summary").focus()
                             page.keyboard.press("Enter")
@@ -104,7 +108,7 @@ try:
                             report = page.evaluate("""async () => await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})""")
                             for issue in report["violations"]:
                                 violations.append((width, name+suffix, issue["id"], [n["target"] for n in issue["nodes"]]))
-                        if suffix == "" and name in ("index","human","code","projects","games") and width in (1440,390):
+                        if suffix == "" and name in ("index","human","code","projects","games","comics","travel") and width in (1440,390):
                             page.screenshot(path=str(OUT/f"{engine}-{width}-{name}.png"), full_page=True, animations="disabled")
                 page.goto(base+"index.html")
                 page.keyboard.press("Tab")
