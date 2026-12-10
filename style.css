@@ -643,3 +643,72 @@ img{max-inline-size:100%;block-size:auto}
 .page-human:not(.page-exhibit) #about .gallery-entry{cursor:pointer}
 .page-human:not(.page-exhibit) #about .gallery-entry:focus-visible{outline:3px solid #24518a;outline-offset:4px}
 @media(forced-colors:active){.page-human:not(.page-exhibit) #about .gallery-entry:focus-visible{outline-color:Highlight}}
+
+/* v2.7 — six distinct editorial art treatments. All ornament is aria-hidden.
+   Images and text remain visible without motion, hover, or JS. */
+.page-exhibit .chapter-media .personal-art::before,.page-exhibit .chapter-media .travel-postcards::before{display:none}
+.page-exhibit .chapter-media .art-games{grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px}
+.page-exhibit .chapter-media .art-games .exhibit-artwork{width:100%;max-width:540px}
+.page-exhibit .chapter-media .art-games figcaption{width:100%;max-width:540px}
+.page-exhibit .exhibit-artwork{position:relative;display:block;width:100%;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
+.page-exhibit .exhibit-artwork img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;transform:none;filter:none}
+.page-exhibit .chapter-media .exhibit-artwork:hover img{transform:none;filter:none}
+.chapter-signature{display:block;pointer-events:none}
+.artwork-music{background:#17233a;padding:6px;border:1px solid #17233a}
+.signature-music{display:flex;align-items:center;justify-content:center;gap:clamp(3px,1vw,8px);height:34px;background:#17233a}
+.signature-music i{height:var(--bar,12px);width:clamp(4px,.9vw,10px);background:#dcc0a0;transform-origin:center;border-radius:1px}
+.signature-music i:nth-child(3n){--bar:24px;background:#b4c7df}
+.signature-music i:nth-child(3n + 1){--bar:7px}
+.signature-music i:nth-child(4n){--bar:18px}
+.artwork-games{padding:10px;background:#1a293e;border:1px solid #1a293e}
+.signature-games{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding-top:8px}
+.signature-games i{height:5px;background:#7692ad}
+.signature-games i:nth-child(2n){background:#d9bd99}
+.signature-games i:nth-child(3n){background:#aabed2}
+.artwork-comics{padding:10px;background:#fff9ed;border:2px solid #342e29}
+.artwork-comics img{border:2px solid #342e29!important}
+.signature-comics{position:absolute;width:18%;height:17%;right:0;bottom:0;background:radial-gradient(circle,#493426 1.2px,transparent 1.4px) 0 0/7px 7px;clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.85}
+.artwork-cinema{padding:14px 0;background:#111720;border:1px solid #697482}
+.signature-cinema{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 12px,#ded4c5 12px 20px,transparent 20px 30px) top/100% 7px no-repeat,repeating-linear-gradient(90deg,transparent 0 12px,#ded4c5 12px 20px,transparent 20px 30px) bottom/100% 7px no-repeat}
+.artwork-cinema::after{content:"";position:absolute;inset:14px 0;box-shadow:inset 0 0 22px 4px #11172075;pointer-events:none}
+.artwork-books{padding:9px 13px 15px 9px;background:#fff9ec;border:1px solid #8a7358;box-shadow:inset -4px 0 #e7dcc6,inset 0 -4px #cdbfa9,inset -8px 0 #f6ecd9,inset 0 -8px #f6ecd9}
+.signature-books{position:absolute;top:0;right:9%;height:16%;width:7%;min-width:15px;max-width:32px;background:#785634;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.artwork-travel{padding:9px;background:#f8f6f1;border:1px solid #8799a6}
+.artwork-travel img{box-shadow:none!important}
+.signature-travel{display:flex;justify-content:space-between;align-items:center;height:26px;margin:3px 6% 0;position:relative}
+.signature-travel::before{content:"";position:absolute;inset:50% 0 auto;border-top:1px dashed #47677f}
+.signature-travel i{width:8px;height:8px;border:1px solid #284a60;background:#f8f6f1;z-index:1;transform:rotate(45deg)}
+.signature-travel i:nth-child(4){background:#284a60}
+.game-favourites h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.15;margin:0 0 16px}
+.genre-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.genre-grid li{min-width:0;background:#fff;border-top:3px solid #284a60;padding:clamp(12px,2vw,20px);color:#17233a}
+.genre-grid svg{width:30px;height:30px;color:#284a60;margin-bottom:12px}
+.genre-grid h3{font-size:1.05rem;margin:0 0 6px;line-height:1.3}
+.genre-grid p{font-size:.875rem;line-height:1.5;margin:0}
+.game-creator{margin-top:20px;padding:18px 20px;border-left:3px solid #284a60;background:#e3e9ec;color:#17233a}
+.game-creator h3{font-size:1.2rem;margin:0 0 8px}
+.game-creator p{max-width:75ch;line-height:1.6;margin:0 0 10px}
+.game-creator a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:900px){.genre-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.genre-grid{gap:8px}.genre-grid li{padding:12px}.genre-grid h3{font-size:1rem}.game-creator{padding:14px}}
+@media(max-width:320px){.genre-grid{grid-template-columns:minmax(0,1fr)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .page-exhibit .chapter-media .exhibit-artwork img{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s ease}
+ .artwork-music .signature-music i{transition:transform .28s ease}
+ .artwork-music:hover .signature-music i:nth-child(2n){transform:scaleY(1.35)}
+ .artwork-music:hover .signature-music i:nth-child(2n + 1){transform:scaleY(.65)}
+ .artwork-games .signature-games i{transition:background .3s ease}
+ .artwork-games:hover .signature-games i:nth-child(2n){background:#f8f6f1}
+ .page-exhibit .chapter-media .artwork-games:hover img{transform:scale(1.025)}
+ .signature-comics{transition:transform .35s ease}
+ .artwork-comics:hover .signature-comics{transform:scale(1.25);transform-origin:bottom right}
+ .page-exhibit .chapter-media .artwork-comics:hover img{transform:scale(1.018)}
+ .artwork-cinema::after{transition:box-shadow .45s ease}
+ .artwork-cinema:hover::after{box-shadow:inset 0 0 38px 9px #111720a0}
+ .signature-books{transition:transform .35s ease}
+ .artwork-books:hover .signature-books{transform:translateY(7px)}
+ .signature-travel i{transition:background .3s ease}
+ .artwork-travel:hover .signature-travel i{background:#284a60}
+}
+@media(prefers-reduced-motion:reduce){.page-exhibit .chapter-media,.page-exhibit .exhibit-artwork img,.chapter-signature,.chapter-signature i,.exhibit-artwork::after{animation:none!important;transition:none!important;transform:none}}
+@media(forced-colors:active){.chapter-signature,.artwork-cinema::after{display:none}.page-exhibit .exhibit-artwork,.genre-grid li,.game-creator{border:1px solid CanvasText}}

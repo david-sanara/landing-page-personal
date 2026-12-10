@@ -95,6 +95,15 @@ const assert = require('node:assert/strict');
           if (/^(music|games|comics|cinema|books|travel)(-en)?\.html$/.test(file)) {
             assert.equal(await page.locator('.chapter-nav a').count(),6,'all six chapters reachable');
             assert.equal(await page.locator('.chapter-nav [aria-current="page"]').getAttribute('href'),file,'chapter identifies current page');
+            assert.equal(await page.locator('.exhibit-artwork img').count(),1,'one main artwork per chapter');
+            assert.equal(await page.locator('.chapter-signature[aria-hidden="true"]').count(),1,'decorative signature hidden from AT');
+            assert.ok(await page.locator('.exhibit-artwork img').evaluate(el=>el.complete && el.naturalWidth>0),'main artwork loaded');
+            assert.equal(await page.locator('.exhibit-artwork img').evaluate(el=>getComputedStyle(el).animationName),'none','no image animation with reduced motion');
+            if (/^games(-en)?\.html$/.test(file)) {
+              assert.equal(await page.locator('.game-history').count(),0,'old hardware chronology removed');
+              assert.equal(await page.locator('.genre-grid li').count(),4,'four favourite genres');
+              assert.equal(await page.locator('.game-creator a').count(),1,'creator project link');
+            }
           }
           if (width === 320 || width === 1440) {
             // Exercise the CSP with a harmless inline script; it must not execute.
