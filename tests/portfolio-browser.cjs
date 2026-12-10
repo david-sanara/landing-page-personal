@@ -185,7 +185,7 @@ const assert = require('node:assert/strict');
       await card.focus();
       assert.ok(await card.evaluate(el=>el.matches(':focus')),'archive card keyboard focusable');
       const signatures = [
-        ['music','.signature-music i:nth-child(2)','transform',null],
+        ['music','.signature-music i:nth-child(2)','backgroundColor',null],
         ['games','.signature-games i:nth-child(2)','backgroundColor',null],
         ['comics','.signature-comics','transform',null],
         ['cinema','.artwork-cinema','boxShadow','::after'],
@@ -198,11 +198,13 @@ const assert = require('node:assert/strict');
         const art = page.locator('.exhibit-artwork');
         const target = page.locator(selector);
         await art.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(800);
+        await page.mouse.move(0,0);
+        await page.waitForTimeout(850);
         const read = () => target.evaluate((el,args)=>getComputedStyle(el,args[1])[args[0]],[property,pseudo]);
         const before = await read();
         await art.hover();
-        await page.waitForTimeout(550);
+        assert.ok(await art.evaluate(el=>el.matches(':hover')),'artwork receives hover: '+stem);
+        for (let attempt=0;attempt<20 && await read()===before;attempt++) await page.waitForTimeout(100);
         assert.notEqual(await read(),before,'distinct hover treatment: '+stem);
       }
       console.log('Six themed chapter hover treatments passed.');

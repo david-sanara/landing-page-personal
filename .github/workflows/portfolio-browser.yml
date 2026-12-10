@@ -49,7 +49,11 @@ jobs:
       - name: Validate Firebase preview staging
         run: |
           python3 scripts/prepare-hosting.py
-          python3 -c 'import json,pathlib; p=pathlib.Path("dist-hosting"); c=json.load(open("firebase.json"))["hosting"]; assert c["site"]=="david-sanara"; assert c["public"]==p.name; assert len([x for x in p.rglob("*") if x.is_file()])==51; assert not (p/"README.md").exists(); assert not (p/"firebase.json").exists(); assert not (p/"tests").exists()'
+          python3 -c 'import json,pathlib; p=pathlib.Path("dist-hosting"); c=json.load(open("firebase.json"))["hosting"]; assert c["site"]=="david-sanara"; assert c["public"]==p.name; assert len([x for x in p.rglob("*") if x.is_file()])==52; assert not (p/"README.md").exists(); assert not (p/"firebase.json").exists(); assert not (p/"tests").exists()'
+      - name: Validate Firebase live staging and SEO
+        run: |
+          python3 scripts/prepare-hosting.py --production
+          python3 -c 'import json,pathlib,xml.etree.ElementTree as E; p=pathlib.Path("dist-hosting"); c=json.load(open("firebase.production.json"))["hosting"]; assert c["site"]=="david-sanara"; assert c["public"]==p.name; assert not any(h["key"].lower()=="x-robots-tag" for rule in c["headers"] for h in rule["headers"]); urls=[n.text for n in E.parse(p/"sitemap.xml").getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]; assert len(urls)==32 and len(set(urls))==32; assert all(u.startswith("https://david-sanara.web.app/") for u in urls); assert "https://david-sanara.web.app/sitemap.xml" in (p/"robots.txt").read_text(); assert "https://david-sanara.web.app/" in (p/"index.html").read_text()'
       - name: Inspect production HTTPS and security headers
         run: |
           set -eu

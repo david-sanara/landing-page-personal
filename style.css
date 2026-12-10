@@ -735,3 +735,10 @@ img{max-inline-size:100%;block-size:auto}
 @keyframes signature-film{from{opacity:.45}to{opacity:1}}
 @keyframes signature-bookmark{from{transform:translateY(-8px)}to{transform:translateY(0)}}
 @keyframes signature-route{from{transform:rotate(45deg) scale(.5)}to{transform:rotate(45deg) scale(1)}}
+
+/* Music: use a distinct colour and height change, independent of entrance transforms. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .artwork-music .signature-music i{transition:height .25s ease,background-color .25s ease;animation:none}
+ .artwork-music:hover .signature-music i:nth-child(2n){height:29px;background-color:#f8f6f1;transform:none}
+ .artwork-music:hover .signature-music i:nth-child(2n + 1){height:6px;transform:none}
+}
