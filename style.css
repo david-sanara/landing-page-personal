@@ -357,3 +357,68 @@ header{gap:10px 24px}header nav a{white-space:normal}nav a[aria-current=page]{te
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.gallery-art img,.project-photo img{transition:transform .45s cubic-bezier(.2,.8,.2,1)}.project:hover .project-photo img{transform:scale(1.025)}.page-technologies .skill-module{transition:border-color .2s,background .2s}.page-technologies .skill-module[open]{background:#f8fbff}}
 /* Keep the original media fully visible rather than cropping project screenshots. */
 .page-projects .project-photo img{transform:none!important}
+
+/* v2.1: restrained warm paper / midnight ink palette. */
+:root{--accent:#24518a;--paper:#f8f6f1;--line:#c5c6c6;color:#17233a;background:var(--paper)}
+.page-index,.page-contact{background:#f8f6f1}.page-human{background:#f8f4ec;--line:#cec5b6}.page-code,.page-projects{background:#f0f3f6;--line:#bbc6d1}
+.page-exhibit .exhibit-page{--exhibit-field:#ede7dc;--exhibit-accent:#654831}
+.page-exhibit .exhibit-0 .chapter-spread{--exhibit-field:#eee5da;--exhibit-accent:#654831}
+.page-exhibit .exhibit-1 .chapter-spread{--exhibit-field:#e3e9ec;--exhibit-accent:#284a60}
+.page-exhibit .exhibit-2 .chapter-spread{--exhibit-field:#f1e7d8;--exhibit-accent:#654831}
+.page-exhibit .exhibit-3 .chapter-spread{--exhibit-field:#202731;--exhibit-accent:#f0c5ad}
+.page-exhibit .exhibit-4 .chapter-spread{--exhibit-field:#eee8dc;--exhibit-accent:#654831}
+.page-exhibit .exhibit-5 .chapter-spread{--exhibit-field:#e4ebed;--exhibit-accent:#284a60}
+.page-human:not(.page-exhibit) .gallery-art,.page-human:not(.page-exhibit) .gallery-art img{background:#e8e2d7}
+.page-human:not(.page-exhibit) .gallery-entry:nth-child(2) .gallery-art,.page-human:not(.page-exhibit) .gallery-entry:nth-child(2) .gallery-art img,.page-human:not(.page-exhibit) .gallery-entry:nth-child(4) .gallery-art,.page-human:not(.page-exhibit) .gallery-entry:nth-child(4) .gallery-art img{background:#202731}
+.gallery-label .index{color:#68472a}
+.tech,.lab-next,.module-number{color:#17477f}
+.page-contact .contact-links a:focus-visible{outline:3px solid #f4cb92;outline-offset:3px;box-shadow:none}
+.page-contact .contact-links a:first-child:focus-visible{outline-color:#f4cb92}
+header nav a{position:relative;min-height:44px}
+header nav a:not([aria-current]):after{content:"";position:absolute;inset:auto 0 7px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;pointer-events:none}
+header nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+.page-human:not(.page-exhibit) .gallery-art{position:relative;isolation:isolate}
+.page-human:not(.page-exhibit) .gallery-art:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 35%,#fff5 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
+.page-human:not(.page-exhibit) .gallery-entry:is(:hover,:focus-visible) .gallery-art:after{transform:translateX(110%)}
+.page-human:not(.page-exhibit) .gallery-entry:focus-visible .gallery-label strong{text-decoration:underline}
+.chapter-media{position:relative}
+.chapter-media figure{filter:drop-shadow(0 10px 12px #17233a18)}
+.chapter-next a{gap:.4rem}
+.page-index .stage-grid{background:radial-gradient(ellipse at 82% 48%,#c2d5e566,transparent 53%),radial-gradient(ellipse at 20% 65%,#e7d8c566,transparent 55%)}
+.page-index .portrait-orbit:after{content:"";position:absolute;top:15%;left:10%;width:8px;height:8px;background:#24518a;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #24518a}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){header nav a:after{transition:transform .28s ease}.gallery-art:after{transition:transform .7s ease}.page-index .portrait-orbit{transition:transform .7s cubic-bezier(.2,.8,.2,1)}.chapter-next a{transition:letter-spacing .2s}.chapter-next a:hover{letter-spacing:.025em}}
+@media(prefers-reduced-motion:reduce),(hover:none){header nav a:after,.gallery-art:after{display:none!important}.page-index .portrait-orbit:after{display:none}}
+/* Touch and narrow screens: no essential hover behavior. */
+@media(max-width:760px){header nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}header nav a{font-size:.875rem;overflow-wrap:normal;line-height:1.35}header nav a:last-child{justify-self:start}.page-index .hero{gap:28px}.page-index .portrait{max-width:440px}.page-human:not(.page-exhibit) .archive-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){header nav{grid-template-columns:repeat(2,minmax(0,1fr))}.page-human:not(.page-exhibit) .archive-gallery{grid-template-columns:1fr}.page-technologies .skill-module summary{grid-template-columns:1.5rem minmax(0,1fr) 18px;gap:6px}.doorways{display:grid}.page-contact #contact{padding:18px}}
+@media(max-width:900px) and (orientation:landscape){.page-index .portrait{max-width:360px}}
+@media(forced-colors:active){header nav a:after,.gallery-art:after,.portrait-orbit:after{display:none!important}.chapter-media figure{filter:none}}
+/* Short, non-essential motion only (no automatically looping animations). */
+.ai-visual b{animation-iteration-count:1}
+
+/* Intrinsic sizing: keep grids and replaced elements inside their tracks across engines. */
+main,header,footer,article,section,.copy,.chapter-text,.chapter-media,.chapter-media figure,.personal-art,.lab-core,.lab-modules,.skill-module,.case-mobile-spread>*,.case-zarot-spread>*,.archive-gallery,.gallery-entry,.gallery-art,.gallery-label{min-inline-size:0;max-inline-size:100%}
+img{max-inline-size:100%;block-size:auto}
+.lab-core img,.gallery-art img,.project-photo img{block-size:100%}
+@media(max-width:900px){.case-mobile-spread,.case-zarot-spread,.portfolio-case-intro,.chapter-spread,.exhibit-1 .chapter-spread,.exhibit-2 .chapter-spread,.exhibit-5 .chapter-spread,.page-technologies .lab-grid,.page-code #experience{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.page-human:not(.page-exhibit) #about,.page-human:not(.page-exhibit) #about>.copy{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.page-technologies .lab-modules,.page-code .timeline,.experience-next{grid-template-columns:minmax(0,1fr)}.case-mobile-spread .case-screenshot img{width:100%;max-width:320px;height:auto}.chapter-media .personal-art img{width:100%;height:auto}.ai-visual{flex-wrap:wrap}.page-technologies .lab-core{width:63%;max-width:100%}}
+@media(max-width:360px){.page-human:not(.page-exhibit) .archive-gallery{grid-template-columns:minmax(0,1fr)}header nav a{overflow-wrap:anywhere}}
+/* Chapter signatures: brief, optional and specific to the subject. */
+.chapter-media .art-music,.chapter-media .art-comics,.chapter-media .art-cinema,.chapter-media .art-books,.chapter-media .art-games,.chapter-media .travel-postcards{position:relative;isolation:isolate}
+.chapter-media .art-music::before,.chapter-media .art-comics::before,.chapter-media .art-cinema::before,.chapter-media .art-books::before,.chapter-media .travel-postcards::before{content:"";position:absolute;inset:8% 5%;z-index:-1;pointer-events:none}
+.chapter-media .art-music::before{background:radial-gradient(ellipse,#bc77814d,transparent 70%);filter:blur(16px)}
+.chapter-media .art-comics::before{inset:2% 12%;border:2px solid #65483133;transform:rotate(-4deg)}
+.chapter-media .art-cinema::before{background:radial-gradient(ellipse,#ab474a45,transparent 72%);filter:blur(15px)}
+.chapter-media .art-books::before{border:1px solid #65483155;transform:rotate(3deg)}
+.chapter-media .travel-postcards::before{border:1px dashed #284a6077;transform:rotate(-2deg)}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .chapter-media .art-music img,.chapter-media .art-games img,.chapter-media .art-comics img,.chapter-media .art-cinema img,.chapter-media .art-books img,.chapter-media .travel-postcards img{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s ease}
+ .chapter-media .art-music:hover img{transform:translateY(-4px);filter:saturate(1.12)}
+ .chapter-media .art-games img:hover{transform:translateY(-5px)}
+ .chapter-media .art-comics:hover img{transform:rotate(-1deg) scale(1.015)}
+ .chapter-media .art-cinema:hover img{filter:contrast(1.08) brightness(1.04)}
+ .chapter-media .art-books:hover img{transform:perspective(900px) rotateY(-3deg)}
+ .chapter-media .travel-postcards:hover img{transform:rotate(-.6deg)}
+}
+@media(forced-colors:active){.chapter-media figure::before{display:none}}
