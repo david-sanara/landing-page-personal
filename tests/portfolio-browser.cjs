@@ -181,6 +181,26 @@ const assert = require('node:assert/strict');
       }
       await context.close();
     }
+    // Touch navigation must not combine animated document snapshots with moving content.
+    for (const [width,height] of [[768,1024],[1194,834]]) {
+      const touchContext = await browser.newContext({viewport:{width,height},hasTouch:true,reducedMotion:'no-preference'});
+      const touchPage = await touchContext.newPage();
+      try {
+        for (const [side,target] of [['human','human.html'],['code','code.html']]) {
+          await touchPage.goto('http://127.0.0.1:8000/index.html');
+          const touchMedia=await touchPage.evaluate(()=>matchMedia('(hover:none),(pointer:coarse)').matches);
+          await touchPage.locator('.half.'+side).tap();
+          await touchPage.waitForURL('**/'+target);
+          if(touchMedia){
+            const motion=await touchPage.locator('main').evaluate(el=>({name:getComputedStyle(el).animationName,transform:getComputedStyle(el).transform}));
+            assert.equal(motion.name,'touch-page-enter','single touch entrance');
+            assert.equal(motion.transform,'none','no position jump on touch');
+          }
+          assert.equal(await touchPage.locator('header').evaluate(el=>getComputedStyle(el).viewTransitionName||'none'),'none','header does not use a separate snapshot');
+        }
+      } catch(e){errors.push('tablet motion '+width+'x'+height+': '+e.message);}
+      finally{await touchContext.close();}
+    }
     const context = await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
     const page = await context.newPage();
     try {
