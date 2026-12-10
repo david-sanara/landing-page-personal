@@ -21,15 +21,19 @@ Automated evidence (commit 6e9df166b28eb83324c93907365530ddef52c9a7, run 4864703
 - Run [48650378669](https://github.com/david-sanara/landing-page-personal/actions/runs/48650378669): all three browser jobs, quality checks and Firebase production deployment succeeded.
 - Search Console ownership verified by the owner. Sitemap submitted; the owner's live inspection returned successful retrieval and permitted crawling. Sitemap processing remains unconfirmed. The homepage indexing request was refused due to the daily quota. Recheck on or after 11 December; do not repeatedly submit URLs.
 - The owner reported that the previously observed iPad animation jump was resolved. This is feedback on that specific issue, not a full manual accessibility test.
-- Additional regression coverage: expanded career/technology disclosures at 320 CSS px, orientation changes with disclosures or menu open, keyboard Space activation, and distinct accessible portrait link names in both languages. These new tests are pending a successful CI run.
+- Additional regression coverage: expanded career/technology disclosures at 320 CSS px, orientation changes with disclosures or menu open, keyboard Space activation, and distinct accessible portrait link names in both languages. These new tests passed on Chromium, Firefox and WebKit in [run 48654920599](https://github.com/david-sanara/landing-page-personal/actions/runs/48654920599), along with quality and Firebase production deployment.
 
-## Manual acceptance checks (not yet executed)
+## Manual evidence — 10 December 2026
+
+The owner reported a successful VoiceOver check on Mac following the Safari test instructions. All six checklist items were reported as satisfactory: name and introduction, navigation menu, distinct personal and professional portrait links, language selector, logical reading order, and link access. No issues were reported in this specific check. Exact macOS/browser versions were not supplied. This is owner-reported evidence for the tested journey, not a full-site or bilingual screen reader audit.
+
+## Remaining manual acceptance checks
 
 Record date, browser/device, language, exact page, steps, expected/observed result, and pass/fail for each check.
 
 | Check | Expected outcome |
 | --- | --- |
-| macOS Safari + VoiceOver; iPad Safari + VoiceOver; iPhone Safari + VoiceOver | Landmarks and headings can be navigated, the two portrait links are distinct, language switch is announced, all content and controls are reachable. |
+| Further macOS VoiceOver coverage; iPad Safari + VoiceOver; iPhone Safari + VoiceOver | Landmarks and headings can be navigated, the two portrait links are distinct, language switch is announced, all content and controls are reachable. |
 | Android Chrome + TalkBack (if available) | Same core tasks are possible with touch exploration and screen reader activation. |
 | Keyboard on desktop | Skip link is first; Enter reaches main; Tab and Shift+Tab reach every link; Enter/Space operate native disclosures; focus remains visible. |
 | Browser zoom 200% | Text and controls remain readable, complete and usable. Check navigation, project descriptions, contact links and open disclosures. |
