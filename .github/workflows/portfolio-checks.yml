@@ -45,7 +45,7 @@ jobs:
           retention-days: 7
           if-no-files-found: error
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -65,3 +65,13 @@ jobs:
           path: browser-results/
           retention-days: 7
           if-no-files-found: warn
+  privacy-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Review historical text without printing values
+        run: python3 tests/audit_history.py

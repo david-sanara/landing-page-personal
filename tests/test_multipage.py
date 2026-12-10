@@ -48,3 +48,11 @@ class MultipageTests(unittest.TestCase):
         self.assertEqual(data[:4], b"RIFF")
         self.assertEqual(data[8:12], b"WEBP")
         self.assertLess(len(data), 250_000)
+    def test_portrait_metadata(self):
+        data = (ROOT / "../img/human-code-portrait.webp").read_bytes()
+        offset = 12
+        while offset + 8 <= len(data):
+            kind = data[offset:offset+4]
+            size = int.from_bytes(data[offset+4:offset+8], "little")
+            self.assertNotIn(kind, (b"EXIF", b"XMP "))
+            offset += 8 + size + size % 2
