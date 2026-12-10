@@ -148,6 +148,9 @@ const assert = require('node:assert/strict');
             }
           }
           if (file.startsWith('technologies')) {
+            assert.equal(await page.locator('.tech-module').count(),9,'nine technology areas');
+            assert.equal(await page.locator('.lab-core').count(),0,'no duplicate portrait');
+            assert.match(await page.locator('.tech-module').first().innerText(),/Java/,'backend first');
             const module = page.locator('.skill-module').first();
             await module.locator('summary').focus();
             await page.keyboard.press('Enter');

@@ -742,3 +742,57 @@ img{max-inline-size:100%;block-size:auto}
  .artwork-music:hover .signature-music i:nth-child(2n){height:29px;background-color:#f8f6f1;transform:none}
  .artwork-music:hover .signature-music i:nth-child(2n + 1){height:6px;transform:none}
 }
+
+/* Technology catalogue: no decorative portrait, no external scripts. */
+.page-technologies .tech-overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(16px,3vw,32px);background:#17233a;color:#fff;margin:20px 0 26px;border-top:3px solid #799bc9}
+.tech-overview h2{color:#fff;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.15;margin:0 0 10px}
+.tech-overview .index{color:#b4d7ff}
+.tech-overview p{line-height:1.65;margin-bottom:0}
+.tech-flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(8px,20px) minmax(0,1fr) minmax(8px,20px) minmax(0,1fr);align-items:center;gap:5px;min-width:0}
+.tech-flow-node{min-width:0;display:grid;gap:6px;padding:12px 4px;border:1px solid #8da7c3;background:#203550;text-align:center}
+.tech-flow-node span,.tech-flow-node small{color:#d7e5f4;font: .7rem/1.3 monospace;overflow-wrap:anywhere}
+.tech-flow-node strong{color:#fff;font:700 clamp(.95rem,2vw,1.4rem)/1.2 monospace}
+.tech-flow i{height:1px;background:#a7c7e9;position:relative}
+.tech-flow i::after{content:"";position:absolute;right:0;top:-2px;border-left:5px solid #a7c7e9;border-block:3px solid transparent}
+.tech-flow-status{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;font:.7rem/1.3 monospace;color:#d7e5f4;padding-top:10px;text-align:center}
+.tech-flow-status span{width:7px;height:7px;background:#a7c7e9;border-radius:50%;flex:none}
+.tech-section-heading h2{font-size:clamp(1.4rem,2.7vw,2.1rem);margin:0 0 8px}
+.tech-section-heading p{max-width:76ch;line-height:1.6;margin:0 0 18px}
+.page-technologies .lab-modules.tech-modules{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px;align-items:start}
+.page-technologies .tech-module{border:1px solid #a8b7c8;border-top:3px solid #24518a;padding:0 14px;min-width:0;background:#fff}
+.page-technologies .tech-module summary{grid-template-columns:28px minmax(0,1fr) 20px;align-items:start;gap:10px;min-height:110px;padding:16px 0;cursor:pointer}
+.tech-module-title strong{display:block;font-size:1rem;line-height:1.3}
+.page-technologies .tech-module summary small{font-size:.82rem;line-height:1.55;color:#33465b;overflow-wrap:anywhere}
+.module-icon{width:25px;height:25px;color:#24518a;max-width:100%}
+.page-technologies .tech-module .module-plus{display:block;line-height:1.1;transform:none;font-size:1.2rem;text-align:center}
+.page-technologies .tech-module[open] .module-plus{transform:rotate(45deg)}
+.page-technologies .tech-module summary:focus-visible{outline:3px solid #24518a;outline-offset:3px}
+.page-technologies .tech-module-detail{padding:10px 0 16px}
+.page-technologies .tech-module-detail p{padding:0;margin:0 0 10px;font-size:.88rem;line-height:1.55}
+.page-technologies .tech-module-detail .tech-context{font-weight:700;color:#17477f;font-size:.77rem}
+.tech-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.tech-tags li{background:#e8eef5;color:#17233a;border:1px solid #b6c4d2;padding:4px 7px;font-size:.76rem;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:980px){.page-technologies .lab-modules.tech-modules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.page-technologies .tech-overview{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:580px){.page-technologies .lab-modules.tech-modules{grid-template-columns:minmax(0,1fr)}.page-technologies .tech-module summary{min-height:80px}}
+@media(prefers-reduced-motion:no-preference){
+ .tech-flow i::after{animation:tech-data-packet .65s ease-out 1}
+ .tech-flow i:nth-of-type(2)::after{animation-delay:.15s}
+ .tech-flow-node{transition:border-color .25s,background .25s}
+ .tech-overview:hover .tech-flow-node{border-color:#e4ecf7;background:#294361}
+ .tech-module .module-icon{transition:transform .2s}
+ .tech-module:is(:hover,:focus-within) .module-icon{transform:translateY(-2px)}
+}
+@keyframes tech-data-packet{from{transform:translateX(-8px);opacity:.5}to{transform:translateX(0);opacity:1}}
+@media(forced-colors:active){.tech-flow-node,.tech-tags li,.page-technologies .tech-module{border:1px solid CanvasText}.page-technologies .tech-module summary:focus-visible{outline-color:Highlight}}
+/* Pointer-driven decorative treatments also work when a desktop browser reports hover:none in automation.
+   All animations remain short and are disabled for reduced motion. */
+@media(prefers-reduced-motion:no-preference){
+ .artwork-music:hover .signature-music i:nth-child(2n){height:29px;background-color:#f8f6f1;transform:none;animation:none}
+ .artwork-music:hover .signature-music i:nth-child(2n + 1){height:6px;transform:none;animation:none}
+ .artwork-games:hover .signature-games i:nth-child(2n){background:#f8f6f1}
+ .artwork-comics:hover .signature-comics{transform:scale(1.25);transform-origin:bottom right}
+ .artwork-cinema:hover::after{box-shadow:inset 0 0 38px 9px #111720a0}
+ .artwork-books:hover .signature-books{transform:translateY(7px)}
+ .artwork-travel:hover .signature-travel i{background:#284a60}
+}
