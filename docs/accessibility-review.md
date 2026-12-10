@@ -16,6 +16,13 @@ Automated evidence (commit 6e9df166b28eb83324c93907365530ddef52c9a7, run 4864703
 - Lighthouse reports a CSP-related robots.txt fetch failure. Independent HTTPS requests to the public robots.txt and sitemap.xml returned HTTP 200; sitemap contains 32 canonical URLs. Do not weaken CSP just to raise the Lighthouse score.
 - These results describe the automated checks, not all accessibility success criteria.
 
+## Latest release and remaining checks (10 December 2026)
+
+- Run [48650378669](https://github.com/david-sanara/landing-page-personal/actions/runs/48650378669): all three browser jobs, quality checks and Firebase production deployment succeeded.
+- Search Console ownership verified by the owner. Sitemap submitted; the owner's live inspection returned successful retrieval and permitted crawling. Sitemap processing remains unconfirmed. The homepage indexing request was refused due to the daily quota. Recheck on or after 11 December; do not repeatedly submit URLs.
+- The owner reported that the previously observed iPad animation jump was resolved. This is feedback on that specific issue, not a full manual accessibility test.
+- Additional regression coverage: expanded career/technology disclosures at 320 CSS px, orientation changes with disclosures or menu open, keyboard Space activation, and distinct accessible portrait link names in both languages. These new tests are pending a successful CI run.
+
 ## Manual acceptance checks (not yet executed)
 
 Record date, browser/device, language, exact page, steps, expected/observed result, and pass/fail for each check.

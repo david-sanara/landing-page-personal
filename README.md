@@ -34,3 +34,5 @@ The quality job runs `python3 scripts/audit-static.py` after production staging,
 The advanced accessibility tests exercise keyboard navigation, 200% root text sizing, WCAG text-spacing overrides and forced colors in Chromium. Layout/focus observations fail the browser job if found; they are not a certification or a substitute for real browser zoom and screen reader testing.
 
 See [the accessibility and release review](docs/accessibility-review.md) for the automated evidence, manual acceptance checks and Search Console setup.
+
+For a short Spanish real-device review, see [Prueba manual rápida](docs/prueba-manual-es.md). Automated reflow and orientation tests supplement but do not replace browser zoom and assistive-technology testing.

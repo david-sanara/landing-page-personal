@@ -49,6 +49,75 @@ const engine=process.env.BROWSER||'chromium';
     cases++;
    }
   }
+  // A 320 CSS pixel viewport approximates reflow at 400% browser zoom.
+  // Keep the actual browser zoom and screen reader checks in manual acceptance.
+  for(const file of ['code.html','code-en.html','technologies.html','technologies-en.html']){
+   await page.setViewportSize({width:320,height:720});
+   await page.goto(origin+file);
+   const disclosures=page.locator('main details');
+   assert.ok(await disclosures.count()>0,'content disclosures exist: '+file);
+   for(const disclosure of await disclosures.all()){
+    const summary=disclosure.locator('summary');
+    if(!(await disclosure.evaluate(el=>el.open))){
+     await summary.focus();
+     await page.keyboard.press('Space');
+     assert.ok(await disclosure.evaluate(el=>el.open),'Space opens disclosure: '+file);
+    }
+   }
+   for(const [width,height] of [[320,720],[844,390],[390,844]]){
+    await page.setViewportSize({width,height});
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    const result=await page.evaluate(()=>{
+     const header=document.querySelector('header');
+     const disclosures=[...document.querySelectorAll('main details')];
+     return {
+      overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1,
+      open:disclosures.every(el=>el.open),
+      headerVisible:getComputedStyle(header).visibility!=='hidden',
+      clipped:disclosures.filter(el=>el.clientHeight>0&&el.scrollHeight>el.clientHeight+2&&['hidden','clip'].includes(getComputedStyle(el).overflowY)).length
+     };
+    });
+    if(result.overflow||!result.open||!result.headerVisible||result.clipped) findings.push({file,width,height,expanded:result});
+    cases++;
+   }
+  }
+  for(const file of ['index.html','index-en.html','human.html','human-en.html']){
+   await page.setViewportSize({width:390,height:844});
+   await page.goto(origin+file);
+   const menu=page.locator('header .mobile-menu');
+   await menu.locator('summary').focus();
+   await page.keyboard.press('Space');
+   assert.ok(await menu.evaluate(el=>el.open),'Space opens navigation: '+file);
+   for(const [width,height] of [[390,844],[844,390],[390,844]]){
+    await page.setViewportSize({width,height});
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    const nav=menu.locator('nav');
+    assert.equal(await nav.getByRole('link').count(),7,'seven navigation links after rotation');
+    const result=await nav.evaluate(el=>{
+     const h=document.querySelector('header').getBoundingClientRect();
+     const navStyle=getComputedStyle(el);
+     return {overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1,
+       open:el.closest('details').open,headerFits:h.height<innerHeight,
+       scrollable:el.scrollHeight<=el.clientHeight+2||['auto','scroll'].includes(navStyle.overflowY)};
+    });
+    if(result.overflow||!result.open||!result.headerFits||!result.scrollable)findings.push({file,width,height,menu:result});
+    cases++;
+   }
+   await menu.locator('summary').focus();
+   await page.keyboard.press('Space');
+   assert.ok(!(await menu.evaluate(el=>el.open)),'Space closes navigation: '+file);
+  }
+  for(const file of ['index.html','index-en.html']){
+   await page.goto(origin+file);
+   const en=file.includes('-en');
+   const personal=page.getByRole('link',{name:/^Personal:/});
+   const professional=page.getByRole('link',{name:en?/^Professional:/:/^Profesional:/});
+   assert.equal(await personal.count(),1,'distinct personal portrait accessible name');
+   assert.equal(await professional.count(),1,'distinct professional portrait accessible name');
+   assert.equal(await personal.getAttribute('href'),en?'human-en.html':'human.html');
+   assert.equal(await professional.getAttribute('href'),en?'code-en.html':'code.html');
+   cases+=2;
+  }
   if(engine==='chromium'){
    await page.emulateMedia({forcedColors:'active'});
    await page.goto(origin+'index.html');
