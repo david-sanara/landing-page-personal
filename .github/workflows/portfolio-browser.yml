@@ -3,9 +3,10 @@ on:
   push:
     branches: [main, 'redesign/**']
   pull_request:
+  workflow_dispatch:
 concurrency:
   group: portfolio-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 permissions:
   contents: read
 jobs:
@@ -100,3 +101,58 @@ jobs:
           report="$RUNNER_TEMP/lh-public-seo.json"
           "$RUNNER_TEMP/portfolio-lighthouse/node_modules/.bin/lighthouse" 'https://david-sanara.github.io/landing-page-personal/' --quiet --chrome-flags="--headless --no-sandbox" --only-categories=seo --output=json --output-path="$report"
           node -e 'const r=require(process.argv[1]); console.log("PUBLIC_SEO",JSON.stringify({score:Math.round(r.categories.seo.score*100),failed:r.categories.seo.auditRefs.map(x=>r.audits[x.id]).filter(a=>a.score!==null&&a.score<1).map(a=>({id:a.id,explanation:a.explanation,displayValue:a.displayValue,items:a.details?.items?.slice(0,4)}))})); if(r.runtimeError) process.exit(1);' "$report"
+
+  firebase-live:
+    name: Firebase production deployment
+    needs: [browser, quality]
+    if: github.repository == 'david-sanara/landing-page-personal' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check deployment authorization
+        id: authorization
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DAVID_SANARA }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Firebase deployment is not enabled yet. Set up the repository secret using the documented Firebase CLI integration."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        if: steps.authorization.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+      - name: Prepare approved production files
+        if: steps.authorization.outputs.ready == 'true'
+        run: python3 scripts/prepare-hosting.py --production
+      - name: Install Firebase CLI used for the verified local deployment
+        if: steps.authorization.outputs.ready == 'true'
+        run: npm install --prefix "$RUNNER_TEMP/firebase-cli" --no-audit --no-fund firebase-tools@15.11.0
+      - name: Deploy only Hosting in the independent portfolio project
+        id: deploy
+        if: steps.authorization.outputs.ready == 'true'
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DAVID_SANARA }}
+        run: |
+          set -eu
+          latest=$(git ls-remote https://github.com/david-sanara/landing-page-personal.git refs/heads/main | cut -f1)
+          if [ "$latest" != "$GITHUB_SHA" ]; then
+            echo "::notice::A newer main commit exists; skipping stale deployment."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          umask 077
+          credentials=$(mktemp "$RUNNER_TEMP/firebase-credentials.XXXXXX")
+          trap 'rm -f "$credentials"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$credentials"
+          unset FIREBASE_SERVICE_ACCOUNT_JSON
+          python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); assert c.get("type")=="service_account" and c.get("project_id")=="david-sanara", "Incorrect Firebase service account project"' "$credentials"
+          GOOGLE_APPLICATION_CREDENTIALS="$credentials" "$RUNNER_TEMP/firebase-cli/node_modules/.bin/firebase" deploy --only hosting --project david-sanara --config firebase.production.json --non-interactive
+          echo "published=true" >> "$GITHUB_OUTPUT"
+      - name: Verify the deployed public site
+        if: steps.deploy.outputs.published == 'true'
+        run: python3 scripts/check-live-hosting.py

@@ -1,12 +1,12 @@
 # David Sánchez (David Sanara) — Human & Code
 
-[Portfolio en español](https://david-sanara.github.io/landing-page-personal/) · [English portfolio](https://david-sanara.github.io/landing-page-personal/index-en.html)
+[Portfolio en español](https://david-sanara.web.app/) · [English portfolio](https://david-sanara.web.app/index-en.html) · [GitHub Pages mirror](https://david-sanara.github.io/landing-page-personal/)
 
 A bilingual personal and professional portfolio built with static HTML and CSS and native browser interactions. No runtime JavaScript, framework, third-party tracking or external runtime dependencies.
 
 ## Development
 
-- Production is deployed from `main` via GitHub Pages; changes are validated in short-lived branches before merging.
+- Firebase Hosting is the primary public site; GitHub Pages is a secondary copy. Changes are validated before release.
 - Start a local preview with `python3 -m http.server 8000`.
 - GitHub Actions runs Playwright tests in Chromium, Firefox and WebKit across seven viewport/touch configurations, checks navigation and reduced motion, verifies CSP, and runs axe-core accessibility audits.
 - Lighthouse measures selected pages on mobile and desktop. Local-preview SEO results may differ from the actual public URL; the workflow reports both.
@@ -17,8 +17,12 @@ The original classroom version is preserved in `archive/portfolio-original`. No 
 
 ## Firebase Hosting migration (preview and live)
 
-Independent Spark project and site: `david-sanara`. GitHub Pages remains the canonical public origin until verification and migration approval. The default firebase.json is for previews and includes X-Robots-Tag: noindex. The separate firebase.production.json retains the security headers but allows indexing. Production staging rewrites canonical, alternate, social and sitemap URLs to the live Firebase origin.
+Independent Spark project and site: `david-sanara`. Firebase is the approved primary public origin. Production staging uses Firebase canonical URLs; the source mirror still requires canonical metadata alignment. The default firebase.json is for previews and includes X-Robots-Tag: noindex. The separate firebase.production.json retains the security headers but allows indexing. Production staging rewrites canonical, alternate, social and sitemap URLs to the live Firebase origin.
 
 From the repository root, run `python3 scripts/prepare-hosting.py` and inspect the output directory. Then run `firebase hosting:channel:deploy review --project david-sanara --expires 1d`. Only explicitly allowlisted tracked static files are staged. Do not run `firebase init`, change billing, or deploy other resources. No Firebase SDK is required. No credentials belong in the repository.
 
 After CI and preview review, publish from the repository root with `python3 scripts/prepare-hosting.py --production` followed by `firebase deploy --only hosting --project david-sanara --config firebase.production.json`. Verify the live site before switching public profile links. Keep the Spark plan; no billing or credentials in Git.
+
+## Automatic production releases
+
+The existing Portfolio browser checks workflow runs Firebase deployment only on main after all browser and quality jobs succeed. It skips deployment until the repository secret `FIREBASE_SERVICE_ACCOUNT_DAVID_SANARA` is configured. The Firebase CLI integration (`firebase init hosting:github --project david-sanara`) can provision that secret directly in GitHub; do not commit generated duplicate workflows or credentials. Use a disposable checkout for the authorization step. A manual workflow dispatch on main also runs the checks and, if authorized, publishes Hosting. No pull request receives the deploy credential. The release step checks the account project, stages only approved public files, skips stale commits, and validates the live content and HTTP headers after publishing. Keep the Firebase project on Spark. Do not use a personal login token or enable billing.
